@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerVerse AI - Career Quest</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #333;
+        }
+
+        header {
+            background: #4f46e5;
+            color: white;
+            padding: 20px 30px;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 230px;
+            background: white;
+            padding: 20px 10px;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.08);
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            text-decoration: none;
+            color: #333;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover {
+            background: #eef2ff;
+            color: #4f46e5;
+        }
+
+        .sidebar .active {
+            background: #4f46e5;
+            color: white;
+        }
+
+        /* MAIN */
+
+        .main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin: 8px 0 25px;
+        }
+
+        /* STATS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .stat-icon {
+            font-size: 32px;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #4f46e5;
+            margin-top: 8px;
+        }
+
+        .stat-title {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* CARD */
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+        }
+
+        /* CHALLENGES */
+
+        .challenge {
+            border: 1px solid #e5e7eb;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background: #fafafa;
+        }
+
+        .challenge.completed {
+            opacity: 0.65;
+            border-left: 5px solid #16a34a;
+        }
+
+        .challenge-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .challenge h3 {
+            color: #3730a3;
+            margin-bottom: 7px;
+        }
+
+        .challenge p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .xp {
+            background: #eef2ff;
+            color: #3730a3;
+            padding: 7px 12px;
+            border-radius: 20px;
+            white-space: nowrap;
+            font-weight: bold;
+        }
+
+        .complete-btn {
+            margin-top: 15px;
+            background: #4f46e5;
+            color: white;
+        }
+
+        .complete-btn:disabled {
+            background: #16a34a;
+            cursor: default;
+        }
+
+        /* BADGES */
+
+        .badges {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .badge {
+            text-align: center;
+            padding: 20px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            background: #fafafa;
+        }
+
+        .badge-icon {
+            font-size: 38px;
+            filter: grayscale(1);
+            opacity: 0.35;
+        }
+
+        .badge.unlocked .badge-icon {
+            filter: none;
+            opacity: 1;
+        }
+
+        .badge h3 {
+            margin: 10px 0 5px;
+        }
+
+        .badge p {
+            font-size: 13px;
+            color: #777;
+        }
+
+        /* PROGRESS */
+
+        .progress-container {
+            margin-top: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 16px;
+            background: #e5e7eb;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress {
+            width: 0%;
+            height: 100%;
+            background: #4f46e5;
+            transition: width 0.4s;
+        }
+
+        .progress-text {
+            margin-top: 8px;
+            color: #666;
+        }
+
+        .reset-btn {
+            background: #777;
+            color: white;
+        }
+
+        @media (max-width: 900px) {
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .badges {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .sidebar {
+                width: 190px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    CareerVerse AI
+</header>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <a href="index.html">🏠 Dashboard</a>
+
+        <a href="internships.html">💼 Internships</a>
+
+        <a href="Calendar.html">📅 Calendar</a>
+
+        <a href="Skill-Gap.html">📊 Skill Gap</a>
+
+        <a href="Career-coach.html">🤖 Career Coach</a>
+
+        <a href="Career-quest.html" class="active">
+            🏆 Career Quest
+        </a>
+
+        <a href="Career-Roadmap.html">🗺 Career Roadmap</a>
+
+        <a href="Career-twin.html">👤 Career Twin</a>
+
+        <a href="Company-hub.html">🏢 Company Hub</a>
+
+        <a href="Daily-Challenges.html">🎯 Daily Challenges</a>
+
+        <a href="interview-prep.html">🎤 Interview Prep</a>
+
+        <a href="resume-hub.html">📄 Resume Hub</a>
+
+        <a href="Profile.html">⚙ Profile</a>
+
+    </div>
+
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <h1>🏆 Career Quest</h1>
+
+        <p class="subtitle">
+            Complete career challenges, earn XP and unlock badges.
+        </p>
+
+
+        <!-- STATS -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    ⭐
+                </div>
+
+                <div
+                    class="stat-number"
+                    id="xp"
+                >
+                    0
+                </div>
+
+                <div class="stat-title">
+                    Total XP
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    ✅
+                </div>
+
+                <div
+                    class="stat-number"
+                    id="completed"
+                >
+                    0
+                </div>
+
+                <div class="stat-title">
+                    Completed
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🏅
+                </div>
+
+                <div
+                    class="stat-number"
+                    id="badgeCount"
+                >
+                    0
+                </div>
+
+                <div class="stat-title">
+                    Badges
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROGRESS -->
+
+        <div class="card">
+
+            <h2>Quest Progress</h2>
+
+            <div class="progress-container">
+
+                <div class="progress-bar">
+
+                    <div
+                        class="progress"
+                        id="progress"
+                    ></div>
+
+                </div>
+
+                <p
+                    class="progress-text"
+                    id="progressText"
+                >
+                    0% completed
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CHALLENGES -->
+
+        <div class="card">
+
+            <h2>🎯 Career Challenges</h2>
+
+            <div id="challengeList"></div>
+
+        </div>
+
+
+        <!-- BADGES -->
+
+        <div class="card">
+
+            <h2>🏅 Achievement Badges</h2>
+
+            <div
+                class="badges"
+                id="badges"
+            ></div>
+
+        </div>
+
+
+        <button
+            class="reset-btn"
+            onclick="resetQuest()"
+        >
+            Reset Progress
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   CHALLENGES
+===================================================== */
+
+const challenges = [
+
+    {
+        id: 1,
+        title: "Create Your Resume",
+        description: "Build a professional resume using the Resume Hub.",
+        xp: 100
+    },
+
+    {
+        id: 2,
+        title: "Complete Skill Gap Analysis",
+        description: "Analyze your current skills and identify areas to improve.",
+        xp: 100
+    },
+
+    {
+        id: 3,
+        title: "Add Your First Internship",
+        description: "Track an internship opportunity in the Internship Tracker.",
+        xp: 150
+    },
+
+    {
+        id: 4,
+        title: "Complete an Interview Quiz",
+        description: "Test your technical or HR interview knowledge.",
+        xp: 150
+    },
+
+    {
+        id: 5,
+        title: "Build a Project",
+        description: "Create and document a technical project for your portfolio.",
+        xp: 200
+    },
+
+    {
+        id: 6,
+        title: "Learn a New Skill",
+        description: "Choose one missing skill and start learning it.",
+        xp: 100
+    },
+
+    {
+        id: 7,
+        title: "Update Your Career Roadmap",
+        description: "Create your career roadmap and complete at least one stage.",
+        xp: 100
+    },
+
+    {
+        id: 8,
+        title: "Prepare for Interviews",
+        description: "Practice common technical and HR interview questions.",
+        xp: 150
+    }
+
+];
+
+
+/* =====================================================
+   BADGES
+===================================================== */
+
+const badges = [
+
+    {
+        id: 1,
+        icon: "🌱",
+        title: "Career Starter",
+        description: "Complete 1 challenge.",
+        requirement: 1
+    },
+
+    {
+        id: 2,
+        icon: "🔥",
+        title: "Getting Started",
+        description: "Complete 3 challenges.",
+        requirement: 3
+    },
+
+    {
+        id: 3,
+        icon: "🚀",
+        title: "Career Builder",
+        description: "Complete 5 challenges.",
+        requirement: 5
+    },
+
+    {
+        id: 4,
+        icon: "🏆",
+        title: "Career Champion",
+        description: "Complete all challenges.",
+        requirement: 8
+    }
+
+];
+
+
+/* =====================================================
+   STATE
+===================================================== */
+
+let completedChallenges =
+    JSON.parse(
+        localStorage.getItem("careerQuestCompleted")
+    ) || [];
+
+let totalXP =
+    Number(
+        localStorage.getItem("careerQuestXP")
+    ) || 0;
+
+
+/* =====================================================
+   DISPLAY CHALLENGES
+===================================================== */
+
+function displayChallenges() {
+
+    const container =
+        document.getElementById("challengeList");
+
+    container.innerHTML = "";
+
+
+    challenges.forEach(challenge => {
+
+        const completed =
+            completedChallenges.includes(challenge.id);
+
+
+        const div =
+            document.createElement("div");
+
+        div.className =
+            "challenge" +
+            (completed ? " completed" : "");
+
+
+        div.innerHTML = `
+
+            <div class="challenge-header">
+
+                <div>
+
+                    <h3>
+                        ${challenge.title}
+                    </h3>
+
+                    <p>
+                        ${challenge.description}
+                    </p>
+
+                </div>
+
+                <div class="xp">
+                    +${challenge.xp} XP
+                </div>
+
+            </div>
+
+            <button
+                class="complete-btn"
+                ${completed ? "disabled" : ""}
+                onclick="completeChallenge(${challenge.id})"
+            >
+                ${
+                    completed
+                    ? "✓ Completed"
+                    : "Complete Challenge"
+                }
+            </button>
+
+        `;
+
+
+        container.appendChild(div);
+
+    });
+
+}
+
+
+/* =====================================================
+   COMPLETE CHALLENGE
+===================================================== */
+
+function completeChallenge(id) {
+
+    if (
+        completedChallenges.includes(id)
+    ) {
+        return;
+    }
+
+
+    const challenge =
+        challenges.find(
+            item => item.id === id
+        );
+
+
+    if (!challenge) {
+        return;
+    }
+
+
+    completedChallenges.push(id);
+
+    totalXP += challenge.xp;
+
+
+    saveProgress();
+
+    displayAll();
+
+
+    alert(
+        `🎉 Challenge completed! You earned ${challenge.xp} XP.`
+    );
+
+}
+
+
+/* =====================================================
+   DISPLAY BADGES
+===================================================== */
+
+function displayBadges() {
+
+    const container =
+        document.getElementById("badges");
+
+    container.innerHTML = "";
+
+
+    badges.forEach(badge => {
+
+        const unlocked =
+            completedChallenges.length >=
+            badge.requirement;
+
+
+        const div =
+            document.createElement("div");
+
+
+        div.className =
+            "badge" +
+            (unlocked ? " unlocked" : "");
+
+
+        div.innerHTML = `
+
+            <div class="badge-icon">
+                ${badge.icon}
+            </div>
+
+            <h3>
+                ${badge.title}
+            </h3>
+
+            <p>
+                ${badge.description}
+            </p>
+
+        `;
+
+
+        container.appendChild(div);
+
+    });
+
+}
+
+
+/* =====================================================
+   UPDATE STATS
+===================================================== */
+
+function updateStats() {
+
+    const completed =
+        completedChallenges.length;
+
+
+    const total =
+        challenges.length;
+
+
+    const percentage =
+        Math.round(
+            (completed / total) * 100
+        );
+
+
+    document.getElementById("xp")
+        .innerText = totalXP;
+
+
+    document.getElementById("completed")
+        .innerText =
+        `${completed}/${total}`;
+
+
+    const unlockedBadges =
+        badges.filter(
+            badge =>
+                completed >= badge.requirement
+        ).length;
+
+
+    document.getElementById("badgeCount")
+        .innerText =
+        unlockedBadges;
+
+
+    document.getElementById("progress")
+        .style.width =
+        percentage + "%";
+
+
+    document.getElementById("progressText")
+        .innerText =
+        `${percentage}% completed`;
+
+}
+
+
+/* =====================================================
+   SAVE
+===================================================== */
+
+function saveProgress() {
+
+    localStorage.setItem(
+        "careerQuestCompleted",
+        JSON.stringify(completedChallenges)
+    );
+
+
+    localStorage.setItem(
+        "careerQuestXP",
+        totalXP
+    );
+
+}
+
+
+/* =====================================================
+   DISPLAY EVERYTHING
+===================================================== */
+
+function displayAll() {
+
+    displayChallenges();
+
+    displayBadges();
+
+    updateStats();
+
+}
+
+
+/* =====================================================
+   RESET
+===================================================== */
+
+function resetQuest() {
+
+    const confirmReset =
+        confirm(
+            "Are you sure you want to reset all Career Quest progress?"
+        );
+
+
+    if (!confirmReset) {
+        return;
+    }
+
+
+    completedChallenges = [];
+
+    totalXP = 0;
+
+
+    saveProgress();
+
+    displayAll();
+
+}
+
+
+/* =====================================================
+   START
+===================================================== */
+
+displayAll();
+
+</script>
+
+</body>
+</html>

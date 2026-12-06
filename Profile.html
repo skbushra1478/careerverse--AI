@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profile - CareerVerse AI</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f3ff;
+            color: #25234a;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 220px;
+            height: 100vh;
+            background: #151342;
+            color: white;
+            padding: 25px 15px;
+            overflow-y: auto;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 35px;
+            padding-left: 10px;
+        }
+
+        .nav a {
+            display: block;
+            text-decoration: none;
+            color: #d7d5ee;
+            padding: 13px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: #673de6;
+            color: white;
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 220px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 70px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .search {
+            width: 300px;
+            padding: 11px 15px;
+            border: none;
+            background: #f2f1f8;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        .profile-name {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* CONTENT */
+
+        .content {
+            padding: 30px;
+        }
+
+        .heading {
+            margin-bottom: 22px;
+        }
+
+        .heading h1 {
+            font-size: 28px;
+            margin-bottom: 7px;
+        }
+
+        .heading p {
+            color: #777;
+            font-size: 13px;
+        }
+
+        /* PROFILE LAYOUT */
+
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        /* PROFILE CARD */
+
+        .profile-card {
+            text-align: center;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #eeeafa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 5px auto 15px;
+            font-size: 38px;
+        }
+
+        .profile-card h2 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .profile-card p {
+            color: #888;
+            font-size: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* COMPLETION */
+
+        .completion {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .completion-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 7px;
+        }
+
+        .completion-header span {
+            font-size: 10px;
+        }
+
+        .completion-bar {
+            height: 8px;
+            background: #eeeafa;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .completion-fill {
+            height: 100%;
+            width: 0%;
+            background: #673de6;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        /* FORM */
+
+        .form-card h2 {
+            font-size: 17px;
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .field {
+            margin-bottom: 5px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            display: block;
+            color: #777;
+            font-size: 10px;
+            margin-bottom: 6px;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e3e0ed;
+            border-radius: 7px;
+            outline: none;
+            font-size: 11px;
+            background: white;
+        }
+
+        .field textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: #673de6;
+        }
+
+        /* BUTTONS */
+
+        .buttons {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .save-btn,
+        .clear-btn {
+            border: none;
+            padding: 11px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .save-btn {
+            background: #673de6;
+            color: white;
+        }
+
+        .save-btn:hover {
+            background: #512acb;
+        }
+
+        .clear-btn {
+            background: #f1eff8;
+            color: #555;
+        }
+
+        .clear-btn:hover {
+            background: #e7e4f2;
+        }
+
+        .message {
+            margin-top: 12px;
+            font-size: 10px;
+            color: #27823b;
+            min-height: 14px;
+        }
+
+        /* INFO */
+
+        .info-list {
+            margin-top: 22px;
+            text-align: left;
+        }
+
+        .info-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #999;
+            font-size: 9px;
+        }
+
+        .info-value {
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .sidebar {
+                width: 65px;
+            }
+
+            .logo {
+                font-size: 0;
+            }
+
+            .nav a {
+                font-size: 0;
+                text-align: center;
+            }
+
+            .main {
+                margin-left: 65px;
+            }
+
+            .search {
+                width: 180px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        🎓 CareerVerse AI
+    </div>
+
+    <div class="nav">
+
+        <a href="index.html">
+            🏠 Dashboard
+        </a>
+
+        <a href="internships.html">
+            💼 My Internships
+        </a>
+
+        <a href="skill-gap.html">
+            📊 Skill Gap Analyzer
+        </a>
+
+        <a href="career-coach.html">
+            🤖 AI Career Coach
+        </a>
+
+        <a href="career-roadmap.html">
+            🗺️ Career Roadmap
+        </a>
+
+        <a href="interview-prep.html">
+            🎤 Interview Prep
+        </a>
+
+        <a href="daily-challenges.html">
+            🏆 Daily Challenges
+        </a>
+
+        <a href="career-quest.html">
+            ⭐ Career Quest
+        </a>
+
+        <a href="career-twin.html">
+            🤖 Career Twin
+        </a>
+
+        <a href="resume-hub.html">
+            📄 Resume Hub
+        </a>
+
+        <a href="company-hub.html">
+            🏢 Company Hub
+        </a>
+
+        <a href="calendar.html">
+            📅 Calendar
+        </a>
+
+        <a href="analytics.html">
+            📈 Analytics
+        </a>
+
+        <a href="profile.html" class="active">
+            👤 Profile
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN -->
+
+<div class="main">
+
+
+    <div class="topbar">
+
+        <input
+            type="text"
+            class="search"
+            placeholder="Search CareerVerse..."
+        >
+
+        <div
+            class="profile-name"
+            id="topProfileName"
+        >
+            👤 User
+        </div>
+
+    </div>
+
+
+    <div class="content">
+
+
+        <div class="heading">
+
+            <h1>
+                My Profile 👤
+            </h1>
+
+            <p>
+                Manage your personal information and career goals.
+            </p>
+
+        </div>
+
+
+        <div class="profile-layout">
+
+
+            <!-- LEFT PROFILE CARD -->
+
+            <div class="card profile-card">
+
+
+                <div
+                    class="avatar"
+                    id="avatar"
+                >
+                    👤
+                </div>
+
+
+                <h2 id="displayName">
+                    Your Name
+                </h2>
+
+
+                <p id="displayCareer">
+                    Add your career goal
+                </p>
+
+
+                <div class="completion">
+
+                    <div class="completion-header">
+
+                        <span>
+                            Profile Completion
+                        </span>
+
+                        <span id="completionText">
+                            0%
+                        </span>
+
+                    </div>
+
+
+                    <div class="completion-bar">
+
+                        <div
+                            class="completion-fill"
+                            id="completionBar"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-list">
+
+
+                    <div class="info-item">
+
+                        <div class="info-label">
+                            Education
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="displayEducation"
+                        >
+                            Not added
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <div class="info-label">
+                            Skills
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="displaySkills"
+                        >
+                            Not added
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <div class="info-label">
+                            Location
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="displayLocation"
+                        >
+                            Not added
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT FORM -->
+
+            <div class="card form-card">
+
+
+                <h2>
+                    ✏️ Edit Profile
+                </h2>
+
+
+                <div class="form-grid">
+
+
+                    <div class="field">
+
+                        <label>
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            placeholder="Enter your name"
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email"
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Education
+                        </label>
+
+                        <input
+                            type="text"
+                            id="education"
+                            placeholder="e.g. B.Tech CSE AI&DS"
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Career Goal
+                        </label>
+
+                        <input
+                            type="text"
+                            id="career"
+                            placeholder="e.g. Data Scientist"
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Experience Level
+                        </label>
+
+                        <select id="level">
+
+                            <option value="">
+                                Select level
+                            </option>
+
+                            <option value="Student">
+                                Student
+                            </option>
+
+                            <option value="Fresher">
+                                Fresher
+                            </option>
+
+                            <option value="Professional">
+                                Professional
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Location
+                        </label>
+
+                        <input
+                            type="text"
+                            id="location"
+                            placeholder="e.g. Nellore"
+                        >
+
+                    </div>
+
+
+                    <div class="field full">
+
+                        <label>
+                            Skills
+                        </label>
+
+                        <input
+                            type="text"
+                            id="skills"
+                            placeholder="e.g. Python, Java, SQL, Machine Learning"
+                        >
+
+                    </div>
+
+
+                    <div class="field full">
+
+                        <label>
+                            About Me
+                        </label>
+
+                        <textarea
+                            id="about"
+                            placeholder="Write a short description about yourself..."
+                        ></textarea>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="buttons">
+
+                    <button
+                        class="save-btn"
+                        onclick="saveProfile()"
+                    >
+                        💾 Save Profile
+                    </button>
+
+
+                    <button
+                        class="clear-btn"
+                        onclick="clearProfile()"
+                    >
+                        Clear
+                    </button>
+
+                </div>
+
+
+                <div
+                    class="message"
+                    id="message"
+                ></div>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* ================= STORAGE KEY ================= */
+
+const profileStorageKey =
+    "careerVerseProfile";
+
+
+/* ================= LOAD PROFILE ================= */
+
+function loadProfile() {
+
+    let profile = null;
+
+
+    try {
+
+        profile =
+            JSON.parse(
+                localStorage.getItem(
+                    profileStorageKey
+                )
+            );
+
+    } catch (error) {
+
+        profile = null;
+
+    }
+
+
+    if (!profile) {
+
+        profile = {};
+
+    }
+
+
+    document.getElementById(
+        "fullName"
+    ).value =
+        profile.name || "";
+
+
+    document.getElementById(
+        "email"
+    ).value =
+        profile.email || "";
+
+
+    document.getElementById(
+        "education"
+    ).value =
+        profile.education || "";
+
+
+    document.getElementById(
+        "career"
+    ).value =
+        profile.career || "";
+
+
+    document.getElementById(
+        "level"
+    ).value =
+        profile.level || "";
+
+
+    document.getElementById(
+        "location"
+    ).value =
+        profile.location || "";
+
+
+    document.getElementById(
+        "skills"
+    ).value =
+        profile.skills || "";
+
+
+    document.getElementById(
+        "about"
+    ).value =
+        profile.about || "";
+
+
+    updateProfileDisplay(
+        profile
+    );
+
+}
+
+
+/* ================= SAVE PROFILE ================= */
+
+function saveProfile() {
+
+
+    const profile = {
+
+        name:
+            document.getElementById(
+                "fullName"
+            ).value.trim(),
+
+        email:
+            document.getElementById(
+                "email"
+            ).value.trim(),
+
+        education:
+            document.getElementById(
+                "education"
+            ).value.trim(),
+
+        career:
+            document.getElementById(
+                "career"
+            ).value.trim(),
+
+        level:
+            document.getElementById(
+                "level"
+            ).value,
+
+        location:
+            document.getElementById(
+                "location"
+            ).value.trim(),
+
+        skills:
+            document.getElementById(
+                "skills"
+            ).value.trim(),
+
+        about:
+            document.getElementById(
+                "about"
+            ).value.trim()
+
+    };
+
+
+    localStorage.setItem(
+        profileStorageKey,
+        JSON.stringify(profile)
+    );
+
+
+    updateProfileDisplay(
+        profile
+    );
+
+
+    const message =
+        document.getElementById(
+            "message"
+        );
+
+
+    message.textContent =
+        "✓ Profile saved successfully!";
+
+
+    setTimeout(
+        function() {
+
+            message.textContent =
+                "";
+
+        },
+        2500
+    );
+
+}
+
+
+/* ================= DISPLAY ================= */
+
+function updateProfileDisplay(
+    profile
+) {
+
+
+    const name =
+        profile.name ||
+        "Your Name";
+
+
+    const career =
+        profile.career ||
+        "Add your career goal";
+
+
+    document.getElementById(
+        "displayName"
+    ).textContent =
+        name;
+
+
+    document.getElementById(
+        "topProfileName"
+    ).textContent =
+        "👤 " +
+        name;
+
+
+    document.getElementById(
+        "displayCareer"
+    ).textContent =
+        career;
+
+
+    document.getElementById(
+        "displayEducation"
+    ).textContent =
+        profile.education ||
+        "Not added";
+
+
+    document.getElementById(
+        "displaySkills"
+    ).textContent =
+        profile.skills ||
+        "Not added";
+
+
+    document.getElementById(
+        "displayLocation"
+    ).textContent =
+        profile.location ||
+        "Not added";
+
+
+    calculateCompletion(
+        profile
+    );
+
+}
+
+
+/* ================= COMPLETION ================= */
+
+function calculateCompletion(
+    profile
+) {
+
+
+    const fields = [
+
+        profile.name,
+        profile.email,
+        profile.education,
+        profile.career,
+        profile.level,
+        profile.location,
+        profile.skills,
+        profile.about
+
+    ];
+
+
+    let completed =
+        0;
+
+
+    fields.forEach(
+        function(field) {
+
+            if (
+                field &&
+                String(field).trim()
+            ) {
+
+                completed++;
+
+            }
+
+        }
+    );
+
+
+    const percentage =
+        Math.round(
+            (
+                completed /
+                fields.length
+            ) * 100
+        );
+
+
+    document.getElementById(
+        "completionText"
+    ).textContent =
+        percentage +
+        "%";
+
+
+    document.getElementById(
+        "completionBar"
+    ).style.width =
+        percentage +
+        "%";
+
+
+    /* Avatar */
+
+    const avatar =
+        document.getElementById(
+            "avatar"
+        );
+
+
+    if (profile.name) {
+
+        avatar.textContent =
+            profile.name
+                .charAt(0)
+                .toUpperCase();
+
+    } else {
+
+        avatar.textContent =
+            "👤";
+
+    }
+
+}
+
+
+/* ================= CLEAR ================= */
+
+function clearProfile() {
+
+
+    const confirmed =
+        confirm(
+            "Are you sure you want to clear your profile?"
+        );
+
+
+    if (!confirmed) {
+
+        return;
+
+    }
+
+
+    localStorage.removeItem(
+        profileStorageKey
+    );
+
+
+    document.getElementById(
+        "fullName"
+    ).value =
+        "";
+
+
+    document.getElementById(
+        "email"
+    ).value =
+        "";
+
+
+    document.getElementById(
+        "education"
+    ).value =
+        "";
+
+
+    document.getElementById(
+        "career"
+    ).value =
+        "";
+
+
+    document.getElementById(
+        "level"
+    ).value =
+        "";
+
+
+    document.getElementById(
+        "location"
+    ).value =
+        "";
+
+
+    document.getElementById(
+        "skills"
+    ).value =
+        "";
+
+
+    document.getElementById(
+        "about"
+    ).value =
+        "";
+
+
+    updateProfileDisplay(
+        {}
+    );
+
+
+    document.getElementById(
+        "message"
+    ).textContent =
+        "Profile cleared.";
+
+}
+
+
+/* ================= START ================= */
+
+loadProfile();
+
+</script>
+
+
+</body>
+
+</html>

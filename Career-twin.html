@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Twin - CareerVerse AI</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    color: #222;
+}
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 240px;
+    height: 100vh;
+    background: #172554;
+    color: white;
+    padding: 25px 15px;
+    overflow-y: auto;
+}
+
+.logo {
+    text-align: center;
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 12px 15px;
+    margin: 5px 0;
+    border-radius: 8px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #2563eb;
+}
+
+.main {
+    margin-left: 240px;
+    padding: 30px;
+}
+
+.header h1 {
+    font-size: 30px;
+    color: #172554;
+}
+
+.header p {
+    margin-top: 8px;
+    color: #666;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.card h2 {
+    color: #172554;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input,
+select,
+textarea {
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+button {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 18px;
+}
+
+.generate {
+    background: #2563eb;
+    color: white;
+}
+
+.generate:hover {
+    background: #1d4ed8;
+}
+
+.clear {
+    background: #e5e7eb;
+    margin-left: 10px;
+}
+
+.result {
+    display: none;
+}
+
+.twin-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.avatar {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.twin-header h2 {
+    margin-bottom: 5px;
+}
+
+.twin-header p {
+    color: #666;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.result-box {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.result-box h3 {
+    color: #172554;
+    margin-bottom: 12px;
+}
+
+.result-box ul {
+    padding-left: 20px;
+}
+
+.result-box li {
+    margin: 8px 0;
+}
+
+.role {
+    background: #dbeafe;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.progress-container {
+    margin-top: 15px;
+}
+
+.progress-bar {
+    height: 14px;
+    background: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: #2563eb;
+    transition: 0.5s;
+}
+
+.next-steps {
+    margin-top: 25px;
+}
+
+.step {
+    padding: 14px;
+    background: #f8fafc;
+    border-left: 4px solid #2563eb;
+    margin: 10px 0;
+    border-radius: 5px;
+}
+
+@media(max-width: 800px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .main {
+        margin-left: 190px;
+    }
+
+    .form-grid,
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">CareerVerse AI</div>
+
+    <a href="index.html">🏠 Dashboard</a>
+    <a href="internships.html">💼 Internship Tracker</a>
+    <a href="Calendar.html">📅 Calendar</a>
+    <a href="Skill-Gap.html">📊 Skill Gap</a>
+    <a href="Career-coach.html">🤖 Career Coach</a>
+    <a href="Career-Roadmap.html">🗺 Career Roadmap</a>
+    <a href="Career-twin.html" class="active">👤 Career Twin</a>
+    <a href="Company-hub.html">🏢 Company Hub</a>
+    <a href="Daily-Challenges.html">🎯 Daily Challenges</a>
+    <a href="interview-prep.html">🎤 Interview Prep</a>
+    <a href="resume-hub.html">📄 Resume Hub</a>
+    <a href="Career-quest.html">🏆 Career Quest</a>
+    <a href="Profile.html">👤 Profile</a>
+
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <h1>👤 Career Twin</h1>
+        <p>Create your personalized digital career profile.</p>
+    </div>
+
+    <div class="card">
+
+        <h2>Build Your Career Twin</h2>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Full Name</label>
+                <input type="text" id="name" placeholder="Enter your name">
+            </div>
+
+            <div class="field">
+                <label>Education</label>
+                <input type="text" id="education"
+                       placeholder="Example: B.Tech CSE AI-DS">
+            </div>
+
+            <div class="field">
+                <label>Target Career</label>
+                <select id="career">
+                    <option value="">Select Career</option>
+                    <option>AI Engineer</option>
+                    <option>Machine Learning Engineer</option>
+                    <option>Data Scientist</option>
+                    <option>Data Analyst</option>
+                    <option>Software Developer</option>
+                    <option>Full Stack Developer</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Work Style</label>
+                <select id="workStyle">
+                    <option value="">Select Work Style</option>
+                    <option>Creative</option>
+                    <option>Analytical</option>
+                    <option>Team Based</option>
+                    <option>Independent</option>
+                    <option>Problem Solving</option>
+                </select>
+            </div>
+
+            <div class="field full">
+                <label>Your Skills</label>
+                <input type="text" id="skills"
+                       placeholder="Example: Python, Java, SQL, HTML, Machine Learning">
+            </div>
+
+            <div class="field full">
+                <label>Your Interests</label>
+                <textarea id="interests"
+                    placeholder="Example: Artificial Intelligence, Web Development, Data Science"></textarea>
+            </div>
+
+            <div class="field full">
+                <label>Your Strengths</label>
+                <textarea id="strengths"
+                    placeholder="Example: Problem solving, communication, creativity"></textarea>
+            </div>
+
+        </div>
+
+        <button class="generate" onclick="generateTwin()">
+            ✨ Generate Career Twin
+        </button>
+
+        <button class="clear" onclick="clearTwin()">
+            Clear
+        </button>
+
+    </div>
+
+
+    <div class="card result" id="result">
+
+        <div class="twin-header">
+
+            <div class="avatar" id="avatar">CV</div>
+
+            <div>
+                <h2 id="resultName">Career Twin</h2>
+                <p id="resultEducation"></p>
+            </div>
+
+        </div>
+
+
+        <div class="result-grid">
+
+            <div class="result-box">
+
+                <h3>🎯 Target Career</h3>
+
+                <div class="role" id="resultCareer">
+                </div>
+
+                <div class="progress-container">
+
+                    <p>
+                        Profile Completion:
+                        <strong id="completion">0%</strong>
+                    </p>
+
+                    <br>
+
+                    <div class="progress-bar">
+                        <div class="progress" id="progress"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="result-box">
+
+                <h3>💡 Career Fit</h3>
+
+                <p id="careerMessage">
+                </p>
+
+            </div>
+
+
+            <div class="result-box">
+
+                <h3>⭐ Your Skills</h3>
+
+                <ul id="skillList"></ul>
+
+            </div>
+
+
+            <div class="result-box">
+
+                <h3>🚀 Recommended Roles</h3>
+
+                <div id="recommendedRoles"></div>
+
+            </div>
+
+
+            <div class="result-box">
+
+                <h3>📚 Skill Priorities</h3>
+
+                <ul id="skillPriorities"></ul>
+
+            </div>
+
+
+            <div class="result-box">
+
+                <h3>🧠 Career Strengths</h3>
+
+                <ul id="strengthList"></ul>
+
+            </div>
+
+        </div>
+
+
+        <div class="next-steps">
+
+            <div class="result-box">
+
+                <h3>📈 Your Next Steps</h3>
+
+                <div class="step">
+                    1. Improve the skills required for your target career.
+                </div>
+
+                <div class="step">
+                    2. Build projects related to your chosen field.
+                </div>
+
+                <div class="step">
+                    3. Create and update your resume.
+                </div>
+
+                <div class="step">
+                    4. Apply for relevant internships and opportunities.
+                </div>
+
+                <div class="step">
+                    5. Practice technical and HR interviews.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const careerSkills = {
+
+    "AI Engineer": [
+        "Python",
+        "Machine Learning",
+        "Deep Learning",
+        "SQL",
+        "TensorFlow"
+    ],
+
+    "Machine Learning Engineer": [
+        "Python",
+        "Machine Learning",
+        "Deep Learning",
+        "Statistics",
+        "SQL"
+    ],
+
+    "Data Scientist": [
+        "Python",
+        "Statistics",
+        "Machine Learning",
+        "SQL",
+        "Data Analysis"
+    ],
+
+    "Data Analyst": [
+        "SQL",
+        "Excel",
+        "Python",
+        "Data Analysis",
+        "Power BI"
+    ],
+
+    "Software Developer": [
+        "Java",
+        "Python",
+        "Data Structures",
+        "Algorithms",
+        "Git"
+    ],
+
+    "Full Stack Developer": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Node.js",
+        "MongoDB"
+    ]
+
+};
+
+
+const roleSuggestions = {
+
+    "AI Engineer": [
+        "AI Engineer",
+        "Machine Learning Engineer",
+        "AI Developer"
+    ],
+
+    "Machine Learning Engineer": [
+        "Machine Learning Engineer",
+        "AI Engineer",
+        "ML Developer"
+    ],
+
+    "Data Scientist": [
+        "Data Scientist",
+        "Data Analyst",
+        "ML Engineer"
+    ],
+
+    "Data Analyst": [
+        "Data Analyst",
+        "Business Analyst",
+        "BI Analyst"
+    ],
+
+    "Software Developer": [
+        "Software Developer",
+        "Backend Developer",
+        "Application Developer"
+    ],
+
+    "Full Stack Developer": [
+        "Full Stack Developer",
+        "Frontend Developer",
+        "Backend Developer"
+    ]
+
+};
+
+
+function generateTwin() {
+
+    const name = document.getElementById("name").value.trim();
+    const education = document.getElementById("education").value.trim();
+    const career = document.getElementById("career").value;
+    const workStyle = document.getElementById("workStyle").value;
+
+    const skills = document.getElementById("skills").value
+        .split(",")
+        .map(skill => skill.trim())
+        .filter(skill => skill !== "");
+
+    const interests = document.getElementById("interests").value.trim();
+
+    const strengths = document.getElementById("strengths").value
+        .split(",")
+        .map(item => item.trim())
+        .filter(item => item !== "");
+
+
+    if (!name || !education || !career || skills.length === 0) {
+
+        alert("Please enter your name, education, target career and at least one skill.");
+
+        return;
+    }
+
+
+    const requiredSkills = careerSkills[career] || [];
+
+    let matched = 0;
+
+    skills.forEach(userSkill => {
+
+        requiredSkills.forEach(requiredSkill => {
+
+            if (userSkill.toLowerCase() === requiredSkill.toLowerCase()) {
+                matched++;
+            }
+
+        });
+
+    });
+
+
+    let percentage = Math.round(
+        (matched / requiredSkills.length) * 100
+    );
+
+    if (percentage > 100) {
+        percentage = 100;
+    }
+
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("resultName").textContent =
+        name + "'s Career Twin";
+
+    document.getElementById("resultEducation").textContent =
+        education;
+
+    document.getElementById("resultCareer").textContent =
+        career;
+
+    document.getElementById("completion").textContent =
+        percentage + "%";
+
+    document.getElementById("progress").style.width =
+        percentage + "%";
+
+
+    const firstLetter = name.charAt(0).toUpperCase();
+
+    document.getElementById("avatar").textContent =
+        firstLetter;
+
+
+    let message = "";
+
+    if (percentage >= 70) {
+
+        message =
+            "Your current skills show a strong match with the selected career. Continue building projects and gaining practical experience.";
+
+    } else if (percentage >= 40) {
+
+        message =
+            "You already have some relevant skills. Focus on the missing skills and build projects to strengthen your profile.";
+
+    } else {
+
+        message =
+            "This career requires additional preparation. Start by learning the key skills listed below and practice through projects.";
+
+    }
+
+
+    document.getElementById("careerMessage").textContent =
+        message;
+
+
+    const skillList = document.getElementById("skillList");
+
+    skillList.innerHTML = "";
+
+    skills.forEach(skill => {
+
+        const li = document.createElement("li");
+
+        li.textContent = skill;
+
+        skillList.appendChild(li);
+
+    });
+
+
+    const recommendedRoles =
+        document.getElementById("recommendedRoles");
+
+    recommendedRoles.innerHTML = "";
+
+    roleSuggestions[career].forEach(role => {
+
+        const div = document.createElement("div");
+
+        div.className = "role";
+
+        div.textContent = role;
+
+        recommendedRoles.appendChild(div);
+
+    });
+
+
+    const priorityList =
+        document.getElementById("skillPriorities");
+
+    priorityList.innerHTML = "";
+
+    requiredSkills.forEach(skill => {
+
+        const alreadyHave = skills.some(
+            userSkill =>
+                userSkill.toLowerCase() === skill.toLowerCase()
+        );
+
+        if (!alreadyHave) {
+
+            const li = document.createElement("li");
+
+            li.textContent = skill;
+
+            priorityList.appendChild(li);
+
+        }
+
+    });
+
+
+    if (priorityList.children.length === 0) {
+
+        const li = document.createElement("li");
+
+        li.textContent =
+            "Great! Continue improving your existing skills.";
+
+        priorityList.appendChild(li);
+    }
+
+
+    const strengthList =
+        document.getElementById("strengthList");
+
+    strengthList.innerHTML = "";
+
+    if (strengths.length > 0) {
+
+        strengths.forEach(strength => {
+
+            const li = document.createElement("li");
+
+            li.textContent = strength;
+
+            strengthList.appendChild(li);
+
+        });
+
+    } else {
+
+        const li = document.createElement("li");
+
+        li.textContent =
+            "Keep developing problem-solving and communication skills.";
+
+        strengthList.appendChild(li);
+
+    }
+
+
+    localStorage.setItem(
+        "careerTwinProfile",
+        JSON.stringify({
+            name,
+            education,
+            career,
+            workStyle,
+            skills,
+            interests,
+            strengths
+        })
+    );
+
+}
+
+
+function loadTwin() {
+
+    const saved =
+        localStorage.getItem("careerTwinProfile");
+
+    if (!saved) return;
+
+    const data = JSON.parse(saved);
+
+    document.getElementById("name").value =
+        data.name || "";
+
+    document.getElementById("education").value =
+        data.education || "";
+
+    document.getElementById("career").value =
+        data.career || "";
+
+    document.getElementById("workStyle").value =
+        data.workStyle || "";
+
+    document.getElementById("skills").value =
+        (data.skills || []).join(", ");
+
+    document.getElementById("interests").value =
+        data.interests || "";
+
+    document.getElementById("strengths").value =
+        (data.strengths || []).join(", ");
+
+}
+
+
+function clearTwin() {
+
+    localStorage.removeItem("careerTwinProfile");
+
+    document.getElementById("name").value = "";
+    document.getElementById("education").value = "";
+    document.getElementById("career").value = "";
+    document.getElementById("workStyle").value = "";
+    document.getElementById("skills").value = "";
+    document.getElementById("interests").value = "";
+    document.getElementById("strengths").value = "";
+
+    document.getElementById("result").style.display = "none";
+
+}
+
+
+window.onload = loadTwin;
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Company Hub - CareerVerse AI</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f3ff;
+            color: #25234a;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 220px;
+            height: 100vh;
+            background: #151342;
+            color: white;
+            padding: 25px 15px;
+            overflow-y: auto;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 35px;
+            padding-left: 10px;
+        }
+
+        .nav a {
+            display: block;
+            text-decoration: none;
+            color: #d7d5ee;
+            padding: 13px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: #673de6;
+            color: white;
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 220px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 70px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .search {
+            width: 300px;
+            padding: 11px 15px;
+            border: none;
+            background: #f2f1f8;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        .profile {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* CONTENT */
+
+        .content {
+            padding: 30px;
+        }
+
+        .heading {
+            margin-bottom: 22px;
+        }
+
+        .heading h1 {
+            font-size: 28px;
+            margin-bottom: 7px;
+        }
+
+        .heading p {
+            color: #777;
+            font-size: 13px;
+        }
+
+        /* SEARCH AREA */
+
+        .search-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            margin-bottom: 22px;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .company-search {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #e3e0ed;
+            border-radius: 8px;
+            outline: none;
+            font-size: 11px;
+        }
+
+        .company-search:focus {
+            border-color: #673de6;
+        }
+
+        .search-btn {
+            padding: 0 20px;
+            border: none;
+            background: #673de6;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .search-btn:hover {
+            background: #512acb;
+        }
+
+        /* FILTERS */
+
+        .filters {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 7px 12px;
+            border: 1px solid #ddd8f0;
+            background: white;
+            color: #555;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 9px;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #673de6;
+            color: white;
+            border-color: #673de6;
+        }
+
+        /* COMPANY GRID */
+
+        .company-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .company-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            transition: 0.2s;
+        }
+
+        .company-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .company-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .company-logo {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            background: #f1effb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .company-name {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .company-type {
+            color: #888;
+            font-size: 9px;
+            margin-top: 4px;
+        }
+
+        .company-description {
+            color: #666;
+            font-size: 10px;
+            line-height: 1.5;
+            margin-bottom: 14px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            background: #f1effb;
+            color: #673de6;
+            padding: 5px 7px;
+            border-radius: 5px;
+            font-size: 8px;
+        }
+
+        .company-buttons {
+            display: flex;
+            gap: 7px;
+        }
+
+        .view-btn,
+        .save-company-btn {
+            flex: 1;
+            padding: 9px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 9px;
+        }
+
+        .view-btn {
+            border: none;
+            background: #673de6;
+            color: white;
+        }
+
+        .save-company-btn {
+            border: 1px solid #673de6;
+            background: white;
+            color: #673de6;
+        }
+
+        .save-company-btn.saved {
+            background: #eef9f0;
+            border-color: #27823b;
+            color: #27823b;
+        }
+
+        /* NO RESULTS */
+
+        .no-results {
+            display: none;
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            color: #777;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1050px) {
+
+            .company-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 800px) {
+
+            .company-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .sidebar {
+                width: 65px;
+            }
+
+            .logo {
+                font-size: 0;
+            }
+
+            .nav a {
+                font-size: 0;
+                text-align: center;
+            }
+
+            .main {
+                margin-left: 65px;
+            }
+
+            .search {
+                width: 180px;
+            }
+
+            .search-row {
+                flex-direction: column;
+            }
+
+            .search-btn {
+                padding: 11px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        🎓 CareerVerse AI
+    </div>
+
+
+    <div class="nav">
+
+        <a href="index.html">
+            🏠 Dashboard
+        </a>
+
+        <a href="internships.html">
+            💼 My Internships
+        </a>
+
+        <a href="skill-gap.html">
+            📊 Skill Gap Analyzer
+        </a>
+
+        <a href="career-coach.html">
+            🤖 AI Career Coach
+        </a>
+
+        <a href="career-roadmap.html">
+            🗺️ Career Roadmap
+        </a>
+
+        <a href="interview-prep.html">
+            🎤 Interview Prep
+        </a>
+
+        <a href="daily-challenges.html">
+            🏆 Daily Challenges
+        </a>
+
+        <a href="career-quest.html">
+            ⭐ Career Quest
+        </a>
+
+        <a href="career-twin.html">
+            🤖 Career Twin
+        </a>
+
+        <a href="resume-hub.html">
+            📄 Resume Hub
+        </a>
+
+        <a href="company-hub.html" class="active">
+            🏢 Company Hub
+        </a>
+
+        <a href="calendar.html">
+            📅 Calendar
+        </a>
+
+        <a href="analytics.html">
+            📈 Analytics
+        </a>
+
+        <a href="profile.html">
+            👤 Profile
+        </a>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+
+    <div class="topbar">
+
+        <input
+            type="text"
+            class="search"
+            placeholder="Search CareerVerse..."
+        >
+
+        <div class="profile">
+            👤 Bushra
+        </div>
+
+    </div>
+
+
+
+    <div class="content">
+
+
+        <div class="heading">
+
+            <h1>
+                Company Hub 🏢
+            </h1>
+
+            <p>
+                Explore companies and discover career opportunities.
+            </p>
+
+        </div>
+
+
+
+        <!-- ================= SEARCH ================= -->
+
+        <div class="search-card">
+
+            <div class="search-row">
+
+                <input
+                    type="text"
+                    class="company-search"
+                    id="companySearch"
+                    placeholder="Search companies, technologies or roles..."
+                    oninput="filterCompanies()"
+                >
+
+                <button
+                    class="search-btn"
+                    onclick="filterCompanies()"
+                >
+                    Search
+                </button>
+
+            </div>
+
+
+            <div class="filters">
+
+                <button
+                    class="filter-btn active"
+                    onclick="filterCategory('All', this)"
+                >
+                    All
+                </button>
+
+                <button
+                    class="filter-btn"
+                    onclick="filterCategory('Technology', this)"
+                >
+                    Technology
+                </button>
+
+                <button
+                    class="filter-btn"
+                    onclick="filterCategory('Finance', this)"
+                >
+                    Finance
+                </button>
+
+                <button
+                    class="filter-btn"
+                    onclick="filterCategory('Consulting', this)"
+                >
+                    Consulting
+                </button>
+
+                <button
+                    class="filter-btn"
+                    onclick="filterCategory('Product', this)"
+                >
+                    Product
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= COMPANY GRID ================= -->
+
+        <div
+            class="company-grid"
+            id="companyGrid"
+        >
+
+
+            <!-- COMPANY 1 -->
+
+            <div
+                class="company-card"
+                data-category="Technology"
+                data-search="google technology software cloud ai data python"
+            >
+
+                <div class="company-top">
+
+                    <div class="company-logo">
+                        🔵
+                    </div>
+
+                    <div>
+
+                        <div class="company-name">
+                            Google
+                        </div>
+
+                        <div class="company-type">
+                            Technology
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <p class="company-description">
+                    A technology company working across search,
+                    cloud computing, artificial intelligence and
+                    software products.
+                </p>
+
+
+                <div class="tags">
+
+                    <span class="tag">
+                        AI
+                    </span>
+
+                    <span class="tag">
+                        Cloud
+                    </span>
+
+                    <span class="tag">
+                        Software
+                    </span>
+
+                </div>
+
+
+                <div class="company-buttons">
+
+                    <button
+                        class="view-btn"
+                        onclick="viewCompany('Google')"
+                    >
+                        View Details
+                    </button>
+
+                    <button
+                        class="save-company-btn"
+                        onclick="saveCompany(this, 'Google')"
+                    >
+                        ☆ Save
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- COMPANY 2 -->
+
+            <div
+                class="company-card"
+                data-category="Technology"
+                data-search="microsoft technology software cloud ai azure data"
+            >
+
+                <div class="company-top">
+
+                    <div class="company-logo">
+                        🟦
+                    </div>
+
+                    <div>
+
+                        <div class="company-name">
+                            Microsoft
+                        </div>
+
+                        <div class="company-type">
+                            Technology
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <p class="company-description">
+                    A technology company known for software,
+                    cloud services, developer tools and
+                    artificial intelligence.
+                </p>
+
+
+                <div class="tags">
+
+                    <span class="tag">
+                        Azure
+                    </span>
+
+                    <span class="tag">
+                        AI
+                    </span>
+
+                    <span class="tag">
+                        Software
+                    </span>
+
+                </div>
+
+
+                <div class="company-buttons">
+
+                    <button
+                        class="view-btn"
+                        onclick="viewCompany('Microsoft')"
+                    >
+                        View Details
+                    </button>
+
+                    <button
+                        class="save-company-btn"
+                        onclick="saveCompany(this, 'Microsoft')"
+                    >
+                        ☆ Save
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- COMPANY 3 -->
+
+            <div
+                class="company-card"
+                data-category="Technology"
+                data-search="amazon technology cloud aws ecommerce ai software"
+            >
+
+                <div class="company-top">
+
+                    <div class="company-logo">
+                        🟠
+                    </div>
+
+                    <div>
+
+                        <div class="company-name">
+                            Amazon
+                        </div>
+
+                        <div class="company-type">
+                            Technology
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <p class="company-description">
+                    A global technology company operating in
+                    e-commerce, cloud computing, AI and digital
+                    services.
+                </p>
+
+
+                <div class="tags">
+
+                    <span class="tag">
+                        AWS
+                    </span>
+
+                    <span class="tag">
+                        Cloud
+                    </span>
+
+                    <span class="tag">
+                        AI
+                    </span>
+
+                </div>
+
+
+                <div class="company-buttons">
+
+                    <button
+                        class="view-btn"
+                        onclick="viewCompany('Amazon')"
+                    >
+                        View Details
+                    </button>
+
+                    <button
+                        class="save-company-btn"
+                        onclick="saveCompany(this, 'Amazon')"
+                    >
+                        ☆ Save
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- COMPANY 4 -->
+
+            <div
+                class="company-card"
+                data-category="Finance"
+                data-search="jpmorgan finance banking technology data analytics"
+            >
+
+                <div class="company-top">
+
+                    <div class="company-logo">
+                        🏦
+                    </div>
+
+                    <div>
+
+                        <div class="company-name">
+                            JPMorgan Chase
+                        </div>
+
+                        <div class="company-type">
+                            Finance
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <p class="company-description">
+                    A financial services organization with
+                    opportunities across banking, technology,
+                    analytics and finance.
+                </p>
+
+
+                <div class="tags">
+
+                    <span class="tag">
+                        Finance
+                    </span>
+
+                    <span class="tag">
+                        Data
+                    </span>
+
+                    <span class="tag">
+                        Banking
+                    </span>
+
+                </div>
+
+
+                <div class="company-buttons">
+
+                    <button
+                        class="view-btn"
+                        onclick="viewCompany('JPMorgan Chase')"
+                    >
+                        View Details
+                    </button>
+
+                    <button
+                        class="save-company-btn"
+                        onclick="saveCompany(this, 'JPMorgan Chase')"
+                    >
+                        ☆ Save
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- COMPANY 5 -->
+
+            <div
+                class="company-card"
+                data-category="Consulting"
+                data-search="accenture consulting technology cloud ai data business"
+            >
+
+                <div class="company-top">
+
+                    <div class="company-logo">
+                        🟣
+                    </div>
+
+                    <div>
+
+                        <div class="company-name">
+                            Accenture
+                        </div>
+
+                        <div class="company-type">
+                            Consulting
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <p class="company-description">
+                    A professional services company working in
+                    technology consulting, AI, cloud and digital
+                    transformation.
+                </p>
+
+
+                <div class="tags">
+
+                    <span class="tag">
+                        Consulting
+                    </span>
+
+                    <span class="tag">
+                        AI
+                    </span>
+
+                    <span class="tag">
+                        Cloud
+                    </span>
+
+                </div>
+
+
+                <div class="company-buttons">
+
+                    <button
+                        class="view-btn"
+                        onclick="viewCompany('Accenture')"
+                    >
+                        View Details
+                    </button>
+
+                    <button
+                        class="save-company-btn"
+                        onclick="saveCompany(this, 'Accenture')"
+                    >
+                        ☆ Save
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- COMPANY 6 -->
+
+            <div
+                class="company-card"
+                data-category="Product"
+                data-search="adobe product software design creative cloud technology"
+            >
+
+                <div class="company-top">
+
+                    <div class="company-logo">
+                        🔴
+                    </div>
+
+                    <div>
+
+                        <div class="company-name">
+                            Adobe
+                        </div>
+
+                        <div class="company-type">
+                            Product
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <p class="company-description">
+                    A software company creating digital products
+                    for creativity, documents, marketing and
+                    digital experiences.
+                </p>
+
+
+                <div class="tags">
+
+                    <span class="tag">
+                        Software
+                    </span>
+
+                    <span class="tag">
+                        Design
+                    </span>
+
+                    <span class="tag">
+                        Product
+                    </span>
+
+                </div>
+
+
+                <div class="company-buttons">
+
+                    <button
+                        class="view-btn"
+                        onclick="viewCompany('Adobe')"
+                    >
+                        View Details
+                    </button>
+
+                    <button
+                        class="save-company-btn"
+                        onclick="saveCompany(this, 'Adobe')"
+                    >
+                        ☆ Save
+                    </button>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div
+            class="no-results"
+            id="noResults"
+        >
+            No companies found. Try another search.
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+/* ================= CATEGORY ================= */
+
+let currentCategory = "All";
+
+
+/* ================= FILTER CATEGORY ================= */
+
+function filterCategory(
+    category,
+    button
+) {
+
+    currentCategory =
+        category;
+
+
+    const buttons =
+        document.querySelectorAll(
+            ".filter-btn"
+        );
+
+
+    buttons.forEach(
+        function(btn) {
+
+            btn.classList.remove(
+                "active"
+            );
+
+        }
+    );
+
+
+    button.classList.add(
+        "active"
+    );
+
+
+    filterCompanies();
+
+}
+
+
+/* ================= SEARCH ================= */
+
+function filterCompanies() {
+
+
+    const searchInput =
+        document.getElementById(
+            "companySearch"
+        );
+
+
+    const search =
+        searchInput.value
+            .toLowerCase()
+            .trim();
+
+
+    const cards =
+        document.querySelectorAll(
+            ".company-card"
+        );
+
+
+    let visible =
+        0;
+
+
+    cards.forEach(
+        function(card) {
+
+            const category =
+                card.dataset.category;
+
+
+            const keywords =
+                card.dataset.search;
+
+
+            const categoryMatch =
+                currentCategory === "All"
+                ||
+                category === currentCategory;
+
+
+            const searchMatch =
+                search === ""
+                ||
+                keywords.includes(
+                    search
+                );
+
+
+            if (
+                categoryMatch &&
+                searchMatch
+            ) {
+
+                card.style.display =
+                    "block";
+
+                visible++;
+
+            } else {
+
+                card.style.display =
+                    "none";
+
+            }
+
+        }
+    );
+
+
+    const noResults =
+        document.getElementById(
+            "noResults"
+        );
+
+
+    if (visible === 0) {
+
+        noResults.style.display =
+            "block";
+
+    } else {
+
+        noResults.style.display =
+            "none";
+
+    }
+
+}
+
+
+/* ================= VIEW COMPANY ================= */
+
+function viewCompany(
+    company
+) {
+
+    alert(
+        company +
+        "\n\nCompany information selected."
+        +
+        "\n\nUse the search and filters to explore companies."
+    );
+
+}
+
+
+/* ================= SAVE COMPANY ================= */
+
+function saveCompany(
+    button,
+    company
+) {
+
+
+    let savedCompanies = [];
+
+
+    try {
+
+        savedCompanies =
+            JSON.parse(
+                localStorage.getItem(
+                    "careerVerseSavedCompanies"
+                )
+            ) || [];
+
+    } catch (error) {
+
+        savedCompanies = [];
+
+    }
+
+
+    const index =
+        savedCompanies.indexOf(
+            company
+        );
+
+
+    if (index === -1) {
+
+        savedCompanies.push(
+            company
+        );
+
+
+        localStorage.setItem(
+            "careerVerseSavedCompanies",
+            JSON.stringify(
+                savedCompanies
+            )
+        );
+
+
+        button.textContent =
+            "✓ Saved";
+
+        button.classList.add(
+            "saved"
+        );
+
+    } else {
+
+        savedCompanies.splice(
+            index,
+            1
+        );
+
+
+        localStorage.setItem(
+            "careerVerseSavedCompanies",
+            JSON.stringify(
+                savedCompanies
+            )
+        );
+
+
+        button.textContent =
+            "☆ Save";
+
+        button.classList.remove(
+            "saved"
+        );
+
+    }
+
+}
+
+
+/* ================= LOAD SAVED ================= */
+
+function loadSavedCompanies() {
+
+
+    let savedCompanies = [];
+
+
+    try {
+
+        savedCompanies =
+            JSON.parse(
+                localStorage.getItem(
+                    "careerVerseSavedCompanies"
+                )
+            ) || [];
+
+    } catch (error) {
+
+        savedCompanies = [];
+
+    }
+
+
+    const buttons =
+        document.querySelectorAll(
+            ".save-company-btn"
+        );
+
+
+    buttons.forEach(
+        function(button) {
+
+            const onclickText =
+                button.getAttribute(
+                    "onclick"
+                );
+
+
+            if (!onclickText) {
+                return;
+            }
+
+
+            const match =
+                onclickText.match(
+                    /'([^']+)'/
+                );
+
+
+            if (!match) {
+                return;
+            }
+
+
+            const company =
+                match[1];
+
+
+            if (
+                savedCompanies.includes(
+                    company
+                )
+            ) {
+
+                button.textContent =
+                    "✓ Saved";
+
+                button.classList.add(
+                    "saved"
+                );
+
+            }
+
+        }
+    );
+
+}
+
+
+/* ================= START ================= */
+
+loadSavedCompanies();
+
+</script>
+
+
+</body>
+
+</html>

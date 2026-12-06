@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerVerse AI - Interview Prep</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #333;
+        }
+
+        header {
+            background: #4f46e5;
+            color: white;
+            padding: 20px 30px;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        .sidebar {
+            width: 230px;
+            background: white;
+            padding: 20px 10px;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.08);
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            text-decoration: none;
+            color: #333;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover {
+            background: #eef2ff;
+            color: #4f46e5;
+        }
+
+        .sidebar .active {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin: 8px 0 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .selection {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            min-width: 220px;
+            font-size: 15px;
+        }
+
+        button {
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .start-btn {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin-top: 12px;
+            background: #f8fafc;
+            border: 1px solid #ddd;
+            color: #333;
+        }
+
+        .option:hover {
+            background: #eef2ff;
+        }
+
+        .option.selected {
+            background: #dbeafe;
+            border-color: #4f46e5;
+        }
+
+        .option.correct {
+            background: #dcfce7;
+            border-color: #16a34a;
+        }
+
+        .option.wrong {
+            background: #fee2e2;
+            border-color: #dc2626;
+        }
+
+        .next-btn {
+            background: #4f46e5;
+            color: white;
+            margin-top: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .question-number {
+            color: #4f46e5;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .question {
+            font-size: 20px;
+            font-weight: bold;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .correct-feedback {
+            display: block;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .wrong-feedback {
+            display: block;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .score {
+            font-size: 45px;
+            font-weight: bold;
+            color: #4f46e5;
+            text-align: center;
+            margin: 20px;
+        }
+
+        .result-message {
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .restart-btn {
+            display: block;
+            margin: auto;
+            background: #4f46e5;
+            color: white;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #e5e7eb;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: #4f46e5;
+            transition: width 0.3s;
+        }
+
+        @media (max-width: 800px) {
+            .sidebar {
+                width: 190px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    CareerVerse AI
+</header>
+
+<div class="container">
+
+    <div class="sidebar">
+
+        <a href="index.html">🏠 Dashboard</a>
+        <a href="internships.html">💼 Internships</a>
+        <a href="Calendar.html">📅 Calendar</a>
+        <a href="Skill-Gap.html">📊 Skill Gap</a>
+        <a href="Career-coach.html">🤖 Career Coach</a>
+        <a href="Career-quest.html">🏆 Career Quest</a>
+        <a href="Career-Roadmap.html">🗺 Career Roadmap</a>
+        <a href="Career-twin.html">👤 Career Twin</a>
+        <a href="Company-hub.html">🏢 Company Hub</a>
+        <a href="Daily-Challenges.html">🎯 Daily Challenges</a>
+
+        <a href="interview-prep.html" class="active">
+            🎤 Interview Prep
+        </a>
+
+        <a href="resume-hub.html">📄 Resume Hub</a>
+        <a href="Profile.html">⚙ Profile</a>
+
+    </div>
+
+
+    <div class="main">
+
+        <h1>🎤 Interview Preparation</h1>
+
+        <p class="subtitle">
+            Practice technical and HR questions and test your interview readiness.
+        </p>
+
+
+        <!-- SELECTION -->
+
+        <div class="card">
+
+            <h2>Choose Interview Type</h2>
+
+            <div class="selection">
+
+                <select id="category">
+
+                    <option value="technical">
+                        Technical Interview
+                    </option>
+
+                    <option value="hr">
+                        HR Interview
+                    </option>
+
+                    <option value="mixed">
+                        Mixed Interview
+                    </option>
+
+                </select>
+
+                <button
+                    class="start-btn"
+                    onclick="startQuiz()"
+                >
+                    Start Interview
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUIZ -->
+
+        <div
+            id="quizSection"
+            class="card hidden"
+        >
+
+            <div class="progress-bar">
+
+                <div
+                    class="progress"
+                    id="progress"
+                ></div>
+
+            </div>
+
+            <div
+                class="question-number"
+                id="questionNumber"
+            ></div>
+
+            <div
+                class="question"
+                id="question"
+            ></div>
+
+            <div id="options"></div>
+
+            <div
+                id="feedback"
+                class="feedback"
+            ></div>
+
+            <button
+                id="nextButton"
+                class="next-btn hidden"
+                onclick="nextQuestion()"
+            >
+                Next Question
+            </button>
+
+        </div>
+
+
+        <!-- RESULT -->
+
+        <div
+            id="resultSection"
+            class="card hidden"
+        >
+
+            <h2 style="text-align:center;">
+                🎉 Interview Completed
+            </h2>
+
+            <div
+                class="score"
+                id="score"
+            >
+                0/5
+            </div>
+
+            <div
+                class="result-message"
+                id="resultMessage"
+            ></div>
+
+            <button
+                class="restart-btn"
+                onclick="startQuiz()"
+            >
+                Try Again
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   QUESTION DATABASE
+===================================================== */
+
+const technicalQuestions = [
+
+    {
+        question: "Which data structure follows the FIFO principle?",
+        options: [
+            "Stack",
+            "Queue",
+            "Tree",
+            "Graph"
+        ],
+        answer: 1
+    },
+
+    {
+        question: "Which language is commonly used for data science and AI?",
+        options: [
+            "Python",
+            "HTML",
+            "CSS",
+            "XML"
+        ],
+        answer: 0
+    },
+
+    {
+        question: "Which SQL command is used to retrieve data?",
+        options: [
+            "INSERT",
+            "UPDATE",
+            "SELECT",
+            "DELETE"
+        ],
+        answer: 2
+    },
+
+    {
+        question: "What does HTML stand for?",
+        options: [
+            "Hyper Text Markup Language",
+            "High Text Machine Language",
+            "Hyperlink Text Management Language",
+            "Home Tool Markup Language"
+        ],
+        answer: 0
+    },
+
+    {
+        question: "Which keyword is used to create a class in Java?",
+        options: [
+            "object",
+            "class",
+            "new",
+            "create"
+        ],
+        answer: 1
+    }
+
+];
+
+
+const hrQuestions = [
+
+    {
+        question: "What is a good way to introduce yourself in an interview?",
+        options: [
+            "Give your complete personal history",
+            "Briefly explain your education, skills and relevant experience",
+            "Only mention your hobbies",
+            "Say that you have no weaknesses"
+        ],
+        answer: 1
+    },
+
+    {
+        question: "What should you do before an interview?",
+        options: [
+            "Research the role and organization",
+            "Avoid preparing",
+            "Arrive late",
+            "Ignore the job description"
+        ],
+        answer: 0
+    },
+
+    {
+        question: "How should you answer a question you do not know?",
+        options: [
+            "Make up an answer",
+            "Stay calm and explain that you are not sure",
+            "Leave the interview",
+            "Change the topic"
+        ],
+        answer: 1
+    },
+
+    {
+        question: "Why is communication important in a workplace?",
+        options: [
+            "It helps people understand information and collaborate",
+            "It eliminates all problems",
+            "It replaces technical skills",
+            "It is only useful for managers"
+        ],
+        answer: 0
+    },
+
+    {
+        question: "What should you do after an interview?",
+        options: [
+            "Review your performance and follow up appropriately",
+            "Forget everything",
+            "Send repeated messages",
+            "Ignore the opportunity"
+        ],
+        answer: 0
+    }
+
+];
+
+
+let questions = [];
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+
+/* =====================================================
+   START QUIZ
+===================================================== */
+
+function startQuiz() {
+
+    const category =
+        document.getElementById("category").value;
+
+
+    if (category === "technical") {
+
+        questions =
+            [...technicalQuestions];
+
+    }
+
+    else if (category === "hr") {
+
+        questions =
+            [...hrQuestions];
+
+    }
+
+    else {
+
+        questions =
+            [
+                technicalQuestions[0],
+                hrQuestions[0],
+                technicalQuestions[1],
+                hrQuestions[1],
+                technicalQuestions[2]
+            ];
+
+    }
+
+
+    currentQuestion = 0;
+    score = 0;
+    answered = false;
+
+
+    document.getElementById("quizSection")
+        .classList.remove("hidden");
+
+    document.getElementById("resultSection")
+        .classList.add("hidden");
+
+
+    showQuestion();
+
+}
+
+
+/* =====================================================
+   SHOW QUESTION
+===================================================== */
+
+function showQuestion() {
+
+    answered = false;
+
+
+    const question =
+        questions[currentQuestion];
+
+
+    document.getElementById("questionNumber")
+        .innerText =
+        `Question ${currentQuestion + 1} of ${questions.length}`;
+
+
+    document.getElementById("question")
+        .innerText =
+        question.question;
+
+
+    const optionsContainer =
+        document.getElementById("options");
+
+    optionsContainer.innerHTML = "";
+
+
+    question.options.forEach(
+        (option, index) => {
+
+            const button =
+                document.createElement("button");
+
+            button.className =
+                "option";
+
+            button.innerText =
+                `${String.fromCharCode(65 + index)}. ${option}`;
+
+            button.onclick = () =>
+                selectAnswer(index);
+
+            optionsContainer.appendChild(button);
+
+        }
+    );
+
+
+    document.getElementById("feedback")
+        .className =
+        "feedback";
+
+    document.getElementById("feedback")
+        .innerText = "";
+
+
+    document.getElementById("nextButton")
+        .classList.add("hidden");
+
+
+    const percentage =
+        (currentQuestion / questions.length) * 100;
+
+    document.getElementById("progress")
+        .style.width =
+        percentage + "%";
+
+}
+
+
+/* =====================================================
+   SELECT ANSWER
+===================================================== */
+
+function selectAnswer(selected) {
+
+    if (answered) {
+        return;
+    }
+
+
+    answered = true;
+
+
+    const question =
+        questions[currentQuestion];
+
+
+    const buttons =
+        document.querySelectorAll(".option");
+
+
+    buttons.forEach(button => {
+
+        button.disabled = true;
+
+    });
+
+
+    buttons[question.answer]
+        .classList.add("correct");
+
+
+    const feedback =
+        document.getElementById("feedback");
+
+
+    if (selected === question.answer) {
+
+        score++;
+
+        feedback.innerText =
+            "✅ Correct! Good job.";
+
+        feedback.className =
+            "feedback correct-feedback";
+
+    }
+
+    else {
+
+        buttons[selected]
+            .classList.add("wrong");
+
+        feedback.innerText =
+            `❌ Incorrect. The correct answer is: ${question.options[question.answer]}`;
+
+        feedback.className =
+            "feedback wrong-feedback";
+
+    }
+
+
+    document.getElementById("nextButton")
+        .classList.remove("hidden");
+
+}
+
+
+/* =====================================================
+   NEXT QUESTION
+===================================================== */
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+
+    if (currentQuestion >= questions.length) {
+
+        showResult();
+
+        return;
+
+    }
+
+
+    showQuestion();
+
+}
+
+
+/* =====================================================
+   RESULT
+===================================================== */
+
+function showResult() {
+
+    document.getElementById("quizSection")
+        .classList.add("hidden");
+
+    document.getElementById("resultSection")
+        .classList.remove("hidden");
+
+
+    document.getElementById("score")
+        .innerText =
+        `${score}/${questions.length}`;
+
+
+    const percentage =
+        Math.round(
+            (score / questions.length) * 100
+        );
+
+
+    let message;
+
+
+    if (percentage === 100) {
+
+        message =
+            "🌟 Excellent! You answered every question correctly.";
+
+    }
+
+    else if (percentage >= 70) {
+
+        message =
+            "🚀 Good performance! Keep practicing to strengthen your preparation.";
+
+    }
+
+    else if (percentage >= 40) {
+
+        message =
+            "📚 You're making progress. Review the topics you missed and practice again.";
+
+    }
+
+    else {
+
+        message =
+            "💡 Keep learning and practicing. You can improve your score with regular preparation.";
+
+    }
+
+
+    document.getElementById("resultMessage")
+        .innerText =
+        `${message} Your score is ${percentage}%.`;
+
+
+    document.getElementById("progress")
+        .style.width = "100%";
+
+}
+
+</script>
+
+</body>
+</html>

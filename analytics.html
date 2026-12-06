@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analytics - CareerVerse AI</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f3ff;
+            color: #25234a;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 220px;
+            height: 100vh;
+            background: #151342;
+            color: white;
+            padding: 25px 15px;
+            overflow-y: auto;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 35px;
+            padding-left: 10px;
+        }
+
+        .nav a {
+            display: block;
+            text-decoration: none;
+            color: #d7d5ee;
+            padding: 13px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: #673de6;
+            color: white;
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 220px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 70px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .search {
+            width: 300px;
+            padding: 11px 15px;
+            border: none;
+            background: #f2f1f8;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        .profile {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* CONTENT */
+
+        .content {
+            padding: 30px;
+        }
+
+        .heading {
+            margin-bottom: 22px;
+        }
+
+        .heading h1 {
+            font-size: 28px;
+            margin-bottom: 7px;
+        }
+
+        .heading p {
+            color: #777;
+            font-size: 13px;
+        }
+
+        /* SCORE CARDS */
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .score-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .score-icon {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .score-title {
+            color: #888;
+            font-size: 10px;
+            margin-bottom: 6px;
+        }
+
+        .score {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .score-subtitle {
+            color: #888;
+            font-size: 9px;
+            margin-top: 5px;
+        }
+
+        /* GRID */
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .card h2 {
+            font-size: 17px;
+            margin-bottom: 18px;
+        }
+
+        /* PROGRESS */
+
+        .progress-item {
+            margin-bottom: 17px;
+        }
+
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 7px;
+        }
+
+        .progress-top span {
+            font-size: 10px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #eeeafa;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #673de6;
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+
+        /* APPLICATION STATS */
+
+        .application-stat {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 13px;
+            margin-bottom: 8px;
+            background: #f8f7fc;
+            border-radius: 8px;
+        }
+
+        .application-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .application-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 7px;
+            background: #eeeafa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .application-name {
+            font-size: 10px;
+        }
+
+        .application-number {
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        /* SKILLS */
+
+        .skill-row {
+            margin-bottom: 14px;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .skill-header span {
+            font-size: 10px;
+        }
+
+        .skill-level {
+            color: #673de6;
+            font-size: 9px !important;
+        }
+
+        /* INSIGHTS */
+
+        .insight {
+            padding: 13px;
+            background: #f8f7fc;
+            border-radius: 8px;
+            margin-bottom: 9px;
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .insight strong {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 11px;
+        }
+
+        /* OVERALL SCORE */
+
+        .overall {
+            text-align: center;
+            padding: 10px 0 25px;
+        }
+
+        .circle {
+            width: 145px;
+            height: 145px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            background: #eeeafa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .circle-inner {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .overall-number {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .overall-label {
+            color: #888;
+            font-size: 9px;
+            margin-top: 3px;
+        }
+
+        .overall-text {
+            color: #777;
+            font-size: 10px;
+        }
+
+        /* REFRESH */
+
+        .refresh-btn {
+            margin-top: 12px;
+            padding: 9px 15px;
+            border: 1px solid #673de6;
+            background: white;
+            color: #673de6;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 10px;
+        }
+
+        .refresh-btn:hover {
+            background: #f1effb;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1100px) {
+
+            .score-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 850px) {
+
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .sidebar {
+                width: 65px;
+            }
+
+            .logo {
+                font-size: 0;
+            }
+
+            .nav a {
+                font-size: 0;
+                text-align: center;
+            }
+
+            .main {
+                margin-left: 65px;
+            }
+
+            .search {
+                width: 180px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        🎓 CareerVerse AI
+    </div>
+
+    <div class="nav">
+
+        <a href="index.html">
+            🏠 Dashboard
+        </a>
+
+        <a href="internships.html">
+            💼 My Internships
+        </a>
+
+        <a href="skill-gap.html">
+            📊 Skill Gap Analyzer
+        </a>
+
+        <a href="career-coach.html">
+            🤖 AI Career Coach
+        </a>
+
+        <a href="career-roadmap.html">
+            🗺️ Career Roadmap
+        </a>
+
+        <a href="interview-prep.html">
+            🎤 Interview Prep
+        </a>
+
+        <a href="daily-challenges.html">
+            🏆 Daily Challenges
+        </a>
+
+        <a href="career-quest.html">
+            ⭐ Career Quest
+        </a>
+
+        <a href="career-twin.html">
+            🤖 Career Twin
+        </a>
+
+        <a href="resume-hub.html">
+            📄 Resume Hub
+        </a>
+
+        <a href="company-hub.html">
+            🏢 Company Hub
+        </a>
+
+        <a href="calendar.html">
+            📅 Calendar
+        </a>
+
+        <a href="analytics.html" class="active">
+            📈 Analytics
+        </a>
+
+        <a href="profile.html">
+            👤 Profile
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN -->
+
+<div class="main">
+
+
+    <div class="topbar">
+
+        <input
+            type="text"
+            class="search"
+            placeholder="Search CareerVerse..."
+        >
+
+        <div class="profile">
+            👤 Bushra
+        </div>
+
+    </div>
+
+
+    <div class="content">
+
+
+        <div class="heading">
+
+            <h1>
+                Career Analytics 📈
+            </h1>
+
+            <p>
+                Track your career journey and understand your progress.
+            </p>
+
+        </div>
+
+
+        <!-- SCORE CARDS -->
+
+        <div class="score-grid">
+
+
+            <div class="score-card">
+
+                <div class="score-icon">
+                    🎯
+                </div>
+
+                <div class="score-title">
+                    Career Readiness
+                </div>
+
+                <div
+                    class="score"
+                    id="readinessScore"
+                >
+                    0%
+                </div>
+
+                <div class="score-subtitle">
+                    Overall progress
+                </div>
+
+            </div>
+
+
+            <div class="score-card">
+
+                <div class="score-icon">
+                    💼
+                </div>
+
+                <div class="score-title">
+                    Applications
+                </div>
+
+                <div
+                    class="score"
+                    id="applicationScore"
+                >
+                    0
+                </div>
+
+                <div class="score-subtitle">
+                    Opportunities tracked
+                </div>
+
+            </div>
+
+
+            <div class="score-card">
+
+                <div class="score-icon">
+                    🏆
+                </div>
+
+                <div class="score-title">
+                    XP Earned
+                </div>
+
+                <div
+                    class="score"
+                    id="xpScore"
+                >
+                    0
+                </div>
+
+                <div class="score-subtitle">
+                    Career Quest
+                </div>
+
+            </div>
+
+
+            <div class="score-card">
+
+                <div class="score-icon">
+                    📅
+                </div>
+
+                <div class="score-title">
+                    Completed Tasks
+                </div>
+
+                <div
+                    class="score"
+                    id="taskScore"
+                >
+                    0
+                </div>
+
+                <div class="score-subtitle">
+                    Smart Calendar
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- ANALYTICS GRID -->
+
+        <div class="analytics-grid">
+
+
+            <!-- OVERALL -->
+
+            <div class="card">
+
+                <h2>
+                    🎯 Overall Career Score
+                </h2>
+
+                <div class="overall">
+
+                    <div
+                        class="circle"
+                        id="scoreCircle"
+                    >
+
+                        <div class="circle-inner">
+
+                            <div
+                                class="overall-number"
+                                id="overallNumber"
+                            >
+                                0%
+                            </div>
+
+                            <div class="overall-label">
+                                Career Health
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="overall-text"
+                        id="overallText"
+                    >
+                        Start building your career profile.
+                    </div>
+
+                    <button
+                        class="refresh-btn"
+                        onclick="calculateAnalytics()"
+                    >
+                        Refresh Analytics
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CAREER PROGRESS -->
+
+            <div class="card">
+
+                <h2>
+                    📊 Career Progress
+                </h2>
+
+
+                <div class="progress-item">
+
+                    <div class="progress-top">
+
+                        <span>
+                            Career Profile
+                        </span>
+
+                        <span id="profileProgress">
+                            0%
+                        </span>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div
+                            class="progress-fill"
+                            id="profileBar"
+                            style="width:0%"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="progress-item">
+
+                    <div class="progress-top">
+
+                        <span>
+                            Resume
+                        </span>
+
+                        <span id="resumeProgress">
+                            0%
+                        </span>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div
+                            class="progress-fill"
+                            id="resumeBar"
+                            style="width:0%"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="progress-item">
+
+                    <div class="progress-top">
+
+                        <span>
+                            Career Goals
+                        </span>
+
+                        <span id="goalProgress">
+                            0%
+                        </span>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div
+                            class="progress-fill"
+                            id="goalBar"
+                            style="width:0%"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="progress-item">
+
+                    <div class="progress-top">
+
+                        <span>
+                            Career Tasks
+                        </span>
+
+                        <span id="taskProgress">
+                            0%
+                        </span>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div
+                            class="progress-fill"
+                            id="taskBar"
+                            style="width:0%"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- APPLICATIONS -->
+
+            <div class="card">
+
+                <h2>
+                    💼 Application Overview
+                </h2>
+
+
+                <div class="application-stat">
+
+                    <div class="application-left">
+
+                        <div class="application-icon">
+                            📋
+                        </div>
+
+                        <div class="application-name">
+                            Total Applications
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="application-number"
+                        id="totalApplications"
+                    >
+                        0
+                    </div>
+
+                </div>
+
+
+                <div class="application-stat">
+
+                    <div class="application-left">
+
+                        <div class="application-icon">
+                            ⏳
+                        </div>
+
+                        <div class="application-name">
+                            Pending
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="application-number"
+                        id="pendingApplications"
+                    >
+                        0
+                    </div>
+
+                </div>
+
+
+                <div class="application-stat">
+
+                    <div class="application-left">
+
+                        <div class="application-icon">
+                            ✅
+                        </div>
+
+                        <div class="application-name">
+                            Completed
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="application-number"
+                        id="completedApplications"
+                    >
+                        0
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- SKILLS -->
+
+            <div class="card">
+
+                <h2>
+                    🧠 Skill Development
+                </h2>
+
+
+                <div class="skill-row">
+
+                    <div class="skill-header">
+
+                        <span>
+                            Technical Skills
+                        </span>
+
+                        <span
+                            class="skill-level"
+                            id="technicalLevel"
+                        >
+                            Beginner
+                        </span>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div
+                            class="progress-fill"
+                            id="technicalBar"
+                            style="width:25%"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="skill-row">
+
+                    <div class="skill-header">
+
+                        <span>
+                            Projects
+                        </span>
+
+                        <span
+                            class="skill-level"
+                            id="projectLevel"
+                        >
+                            Beginner
+                        </span>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div
+                            class="progress-fill"
+                            id="projectBar"
+                            style="width:25%"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="skill-row">
+
+                    <div class="skill-header">
+
+                        <span>
+                            Experience
+                        </span>
+
+                        <span
+                            class="skill-level"
+                            id="experienceLevel"
+                        >
+                            Beginner
+                        </span>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div
+                            class="progress-fill"
+                            id="experienceBar"
+                            style="width:25%"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="skill-row">
+
+                    <div class="skill-header">
+
+                        <span>
+                            Professional Profile
+                        </span>
+
+                        <span
+                            class="skill-level"
+                            id="professionalLevel"
+                        >
+                            Beginner
+                        </span>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div
+                            class="progress-fill"
+                            id="professionalBar"
+                            style="width:25%"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- INSIGHTS -->
+
+            <div class="card">
+
+                <h2>
+                    💡 Career Insights
+                </h2>
+
+
+                <div class="insight">
+
+                    <strong>
+                        🚀 Keep Building
+                    </strong>
+
+                    Build practical projects to demonstrate
+                    your skills and strengthen your portfolio.
+
+                </div>
+
+
+                <div class="insight">
+
+                    <strong>
+                        📄 Resume Tip
+                    </strong>
+
+                    Keep your resume updated whenever you
+                    complete a project, certification or internship.
+
+                </div>
+
+
+                <div class="insight">
+
+                    <strong>
+                        🎯 Set Clear Goals
+                    </strong>
+
+                    Choose a target career and track the skills
+                    you need to reach it.
+
+                </div>
+
+
+                <div class="insight">
+
+                    <strong>
+                        💼 Gain Experience
+                    </strong>
+
+                    Apply for internships and practical
+                    opportunities to gain real-world experience.
+
+                </div>
+
+            </div>
+
+
+
+            <!-- QUICK SUMMARY -->
+
+            <div class="card">
+
+                <h2>
+                    ⚡ Quick Summary
+                </h2>
+
+
+                <div class="insight">
+
+                    <strong>
+                        Career Twin
+                    </strong>
+
+                    Your personalized career assistant can
+                    help guide your next steps.
+
+                </div>
+
+
+                <div class="insight">
+
+                    <strong>
+                        Smart Calendar
+                    </strong>
+
+                    Use your calendar to stay consistent with
+                    applications, learning and deadlines.
+
+                </div>
+
+
+                <div class="insight">
+
+                    <strong>
+                        Career Quest
+                    </strong>
+
+                    Complete career activities and build your
+                    XP and achievements.
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+/* ================= HELPERS ================= */
+
+function getStorage(
+    key,
+    fallback
+) {
+
+    try {
+
+        const data =
+            JSON.parse(
+                localStorage.getItem(key)
+            );
+
+        return data || fallback;
+
+    } catch (error) {
+
+        return fallback;
+
+    }
+
+}
+
+
+/* ================= RESUME SCORE ================= */
+
+function calculateResumeScore() {
+
+    const resume =
+        getStorage(
+            "careerVerseResume",
+            {}
+        );
+
+
+    let score = 0;
+
+
+    if (resume.fullName) {
+        score += 15;
+    }
+
+    if (resume.title) {
+        score += 15;
+    }
+
+    if (resume.email) {
+        score += 10;
+    }
+
+    if (resume.summary) {
+        score += 15;
+    }
+
+    if (resume.education) {
+        score += 15;
+    }
+
+    if (resume.skills) {
+        score += 15;
+    }
+
+    if (resume.projects) {
+        score += 15;
+    }
+
+
+    return Math.min(
+        score,
+        100
+    );
+
+}
+
+
+/* ================= PROFILE SCORE ================= */
+
+function calculateProfileScore() {
+
+    const profile =
+        getStorage(
+            "careerVerseTwinProfile",
+            {}
+        );
+
+
+    let score = 0;
+
+
+    if (profile.name) {
+        score += 25;
+    }
+
+    if (profile.career) {
+        score += 25;
+    }
+
+    if (profile.level) {
+        score += 25;
+    }
+
+    if (profile.skill) {
+        score += 25;
+    }
+
+
+    return score;
+
+}
+
+
+/* ================= CALENDAR DATA ================= */
+
+function getCalendarData() {
+
+    return getStorage(
+        "careerVerseCalendarEvents",
+        []
+    );
+
+}
+
+
+/* ================= INTERNSHIP DATA ================= */
+
+function getInternshipData() {
+
+    const possibleKeys = [
+
+        "careerVerseInternships",
+        "internships",
+        "internshipData"
+
+    ];
+
+
+    for (
+        let i = 0;
+        i < possibleKeys.length;
+        i++
+    ) {
+
+        const data =
+            getStorage(
+                possibleKeys[i],
+                null
+            );
+
+
+        if (
+            Array.isArray(data)
+        ) {
+
+            return data;
+
+        }
+
+    }
+
+
+    return [];
+
+}
+
+
+/* ================= XP DATA ================= */
+
+function getXP() {
+
+    const possibleKeys = [
+
+        "careerVerseXP",
+        "careerQuestXP",
+        "xp"
+
+    ];
+
+
+    for (
+        let i = 0;
+        i < possibleKeys.length;
+        i++
+    ) {
+
+        const value =
+            localStorage.getItem(
+                possibleKeys[i]
+            );
+
+
+        if (
+            value !== null &&
+            !isNaN(value)
+        ) {
+
+            return Number(value);
+
+        }
+
+    }
+
+
+    return 0;
+
+}
+
+
+/* ================= ANALYTICS ================= */
+
+function calculateAnalytics() {
+
+
+    const profileScore =
+        calculateProfileScore();
+
+
+    const resumeScore =
+        calculateResumeScore();
+
+
+    const calendarEvents =
+        getCalendarData();
+
+
+    const completedTasks =
+        calendarEvents.filter(
+            function(event) {
+
+                return event.completed === true;
+
+            }
+        ).length;
+
+
+    const totalTasks =
+        calendarEvents.length;
+
+
+    let taskProgress = 0;
+
+
+    if (totalTasks > 0) {
+
+        taskProgress =
+            Math.round(
+                (
+                    completedTasks /
+                    totalTasks
+                ) * 100
+            );
+
+    }
+
+
+    const internships =
+        getInternshipData();
+
+
+    const totalApplications =
+        internships.length;
+
+
+    let pending =
+        0;
+
+    let completed =
+        0;
+
+
+    internships.forEach(
+        function(item) {
+
+            const status =
+                String(
+                    item.status || ""
+                ).toLowerCase();
+
+
+            if (
+                status.includes("complete") ||
+                status.includes("accepted") ||
+                status.includes("selected") ||
+                status.includes("rejected")
+            ) {
+
+                completed++;
+
+            } else {
+
+                pending++;
+
+            }
+
+        }
+    );
+
+
+    const xp =
+        getXP();
+
+
+    /* ================= SKILL SCORES ================= */
+
+    let technical =
+        25;
+
+    let projects =
+        25;
+
+    let experience =
+        25;
+
+    let professional =
+        25;
+
+
+    const resume =
+        getStorage(
+            "careerVerseResume",
+            {}
+        );
+
+
+    if (resume.skills) {
+
+        technical =
+            Math.min(
+                90,
+                40 +
+                resume.skills
+                    .split(",")
+                    .filter(
+                        item =>
+                            item.trim()
+                    )
+                    .length *
+                10
+            );
+
+    }
+
+
+    if (resume.projects) {
+
+        projects = 75;
+
+    }
+
+
+    if (
+        totalApplications > 0
+    ) {
+
+        experience =
+            Math.min(
+                90,
+                35 +
+                totalApplications *
+                10
+            );
+
+    }
+
+
+    if (
+        profileScore >= 75
+    ) {
+
+        professional =
+            80;
+
+    } else if (
+        profileScore >= 50
+    ) {
+
+        professional =
+            60;
+
+    }
+
+
+    /* ================= OVERALL ================= */
+
+    const overall =
+        Math.round(
+            (
+                profileScore +
+                resumeScore +
+                taskProgress +
+                professional
+            ) / 4
+        );
+
+
+    /* ================= DISPLAY ================= */
+
+    document.getElementById(
+        "readinessScore"
+    ).textContent =
+        overall + "%";
+
+
+    document.getElementById(
+        "applicationScore"
+    ).textContent =
+        totalApplications;
+
+
+    document.getElementById(
+        "xpScore"
+    ).textContent =
+        xp;
+
+
+    document.getElementById(
+        "taskScore"
+    ).textContent =
+        completedTasks;
+
+
+    document.getElementById(
+        "overallNumber"
+    ).textContent =
+        overall + "%";
+
+
+    document.getElementById(
+        "profileProgress"
+    ).textContent =
+        profileScore + "%";
+
+
+    document.getElementById(
+        "profileBar"
+    ).style.width =
+        profileScore + "%";
+
+
+    document.getElementById(
+        "resumeProgress"
+    ).textContent =
+        resumeScore + "%";
+
+
+    document.getElementById(
+        "resumeBar"
+    ).style.width =
+        resumeScore + "%";
+
+
+    document.getElementById(
+        "goalProgress"
+    ).textContent =
+        profileScore >= 50
+        ? "75%"
+        : "25%";
+
+
+    document.getElementById(
+        "goalBar"
+    ).style.width =
+        profileScore >= 50
+        ? "75%"
+        : "25%";
+
+
+    document.getElementById(
+        "taskProgress"
+    ).textContent =
+        taskProgress + "%";
+
+
+    document.getElementById(
+        "taskBar"
+    ).style.width =
+        taskProgress + "%";
+
+
+    document.getElementById(
+        "totalApplications"
+    ).textContent =
+        totalApplications;
+
+
+    document.getElementById(
+        "pendingApplications"
+    ).textContent =
+        pending;
+
+
+    document.getElementById(
+        "completedApplications"
+    ).textContent =
+        completed;
+
+
+    document.getElementById(
+        "technicalBar"
+    ).style.width =
+        technical + "%";
+
+
+    document.getElementById(
+        "projectBar"
+    ).style.width =
+        projects + "%";
+
+
+    document.getElementById(
+        "experienceBar"
+    ).style.width =
+        experience + "%";
+
+
+    document.getElementById(
+        "professionalBar"
+    ).style.width =
+        professional + "%";
+
+
+    setSkillLevel(
+        "technicalLevel",
+        technical
+    );
+
+
+    setSkillLevel(
+        "projectLevel",
+        projects
+    );
+
+
+    setSkillLevel(
+        "experienceLevel",
+        experience
+    );
+
+
+    setSkillLevel(
+        "professionalLevel",
+        professional
+    );
+
+
+    /* ================= SCORE MESSAGE ================= */
+
+    let message =
+        "Start building your career profile.";
+
+
+    if (
+        overall >= 80
+    ) {
+
+        message =
+            "Excellent progress! Keep building your career.";
+
+    } else if (
+        overall >= 60
+    ) {
+
+        message =
+            "Great progress! Focus on gaining more experience.";
+
+    } else if (
+        overall >= 40
+    ) {
+
+        message =
+            "You're making progress. Keep learning and building.";
+
+    }
+
+
+    document.getElementById(
+        "overallText"
+    ).textContent =
+        message;
+
+
+    /* ================= CIRCLE ================= */
+
+    const circle =
+        document.getElementById(
+            "scoreCircle"
+        );
+
+
+    const angle =
+        overall * 3.6;
+
+
+    circle.style.background =
+        "conic-gradient(#673de6 " +
+        angle +
+        "deg, #eeeafa " +
+        angle +
+        "deg)";
+
+}
+
+
+/* ================= SKILL LEVEL ================= */
+
+function setSkillLevel(
+    elementId,
+    value
+) {
+
+    let level =
+        "Beginner";
+
+
+    if (
+        value >= 75
+    ) {
+
+        level =
+            "Advanced";
+
+    } else if (
+        value >= 50
+    ) {
+
+        level =
+            "Intermediate";
+
+    }
+
+
+    document.getElementById(
+        elementId
+    ).textContent =
+        level;
+
+}
+
+
+/* ================= START ================= */
+
+calculateAnalytics();
+
+</script>
+
+
+</body>
+
+</html>

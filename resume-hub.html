@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerVerse AI - Resume Hub</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #333;
+        }
+
+        header {
+            background: #4f46e5;
+            color: white;
+            padding: 20px 30px;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        .sidebar {
+            width: 230px;
+            background: white;
+            padding: 20px 10px;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.08);
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            text-decoration: none;
+            color: #333;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover {
+            background: #eef2ff;
+            color: #4f46e5;
+        }
+
+        .sidebar .active {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .main h1 {
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .card h2 {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 13px 0 7px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 18px;
+            margin-right: 8px;
+        }
+
+        .generate {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .print {
+            background: #16a34a;
+            color: white;
+        }
+
+        .clear {
+            background: #777;
+            color: white;
+        }
+
+        /* RESUME */
+
+        .resume {
+            background: white;
+            padding: 35px;
+            min-height: 700px;
+            border: 1px solid #ddd;
+        }
+
+        .resume-header {
+            text-align: center;
+            border-bottom: 2px solid #4f46e5;
+            padding-bottom: 18px;
+            margin-bottom: 20px;
+        }
+
+        .resume-header h1 {
+            color: #3730a3;
+            margin-bottom: 7px;
+        }
+
+        .resume-header p {
+            color: #555;
+            margin: 5px;
+        }
+
+        .resume-section {
+            margin-bottom: 20px;
+        }
+
+        .resume-section h3 {
+            color: #3730a3;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+        }
+
+        .resume-section p {
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill {
+            background: #eef2ff;
+            color: #3730a3;
+            padding: 6px 10px;
+            border-radius: 15px;
+            font-size: 13px;
+        }
+
+        .empty {
+            color: #888;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        @media (max-width: 1000px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                width: 190px;
+            }
+        }
+
+        @media print {
+
+            body {
+                background: white;
+            }
+
+            header,
+            .sidebar,
+            .form-card,
+            .subtitle {
+                display: none !important;
+            }
+
+            .container {
+                display: block;
+            }
+
+            .main {
+                padding: 0;
+            }
+
+            .grid {
+                display: block;
+            }
+
+            .preview-card {
+                box-shadow: none;
+                padding: 0;
+            }
+
+            .resume {
+                border: none;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    CareerVerse AI
+</header>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <a href="index.html">🏠 Dashboard</a>
+
+        <a href="internships.html">💼 Internships</a>
+
+        <a href="Calendar.html">📅 Calendar</a>
+
+        <a href="Skill-Gap.html">📊 Skill Gap</a>
+
+        <a href="Career-coach.html">🤖 Career Coach</a>
+
+        <a href="Career-quest.html">🏆 Career Quest</a>
+
+        <a href="Career-Roadmap.html">🗺 Career Roadmap</a>
+
+        <a href="Career-twin.html">👤 Career Twin</a>
+
+        <a href="Company-hub.html">🏢 Company Hub</a>
+
+        <a href="Daily-Challenges.html">🎯 Daily Challenges</a>
+
+        <a href="interview-prep.html">🎤 Interview Prep</a>
+
+        <a href="resume-hub.html" class="active">📄 Resume Hub</a>
+
+        <a href="Profile.html">⚙ Profile</a>
+
+    </div>
+
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <h1>📄 Resume Hub</h1>
+
+        <p class="subtitle">
+            Create, preview and print your professional resume.
+        </p>
+
+
+        <div class="grid">
+
+            <!-- FORM -->
+
+            <div class="card form-card">
+
+                <h2>Resume Builder</h2>
+
+                <label>Full Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your full name"
+                >
+
+
+                <label>Email</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                >
+
+
+                <label>Phone</label>
+
+                <input
+                    type="text"
+                    id="phone"
+                    placeholder="Enter your phone number"
+                >
+
+
+                <label>Career Objective</label>
+
+                <textarea
+                    id="objective"
+                    placeholder="Write your career objective"
+                ></textarea>
+
+
+                <label>Education</label>
+
+                <textarea
+                    id="education"
+                    placeholder="Example: B.Tech CSE AI-DS - Narayana Engineering College - 2024-2028"
+                ></textarea>
+
+
+                <label>Skills</label>
+
+                <textarea
+                    id="skills"
+                    placeholder="Example: Python, Java, SQL, HTML, CSS, JavaScript"
+                ></textarea>
+
+
+                <label>Projects</label>
+
+                <textarea
+                    id="projects"
+                    placeholder="Example: CareerVerse AI - Web-based career management platform"
+                ></textarea>
+
+
+                <label>Experience / Internship</label>
+
+                <textarea
+                    id="experience"
+                    placeholder="Enter internship, training or work experience"
+                ></textarea>
+
+
+                <label>Certifications</label>
+
+                <textarea
+                    id="certifications"
+                    placeholder="Enter your certifications"
+                ></textarea>
+
+
+                <button
+                    class="btn generate"
+                    onclick="generateResume()"
+                >
+                    Generate Resume
+                </button>
+
+                <button
+                    class="btn print"
+                    onclick="printResume()"
+                >
+                    🖨 Print / Save PDF
+                </button>
+
+                <button
+                    class="btn clear"
+                    onclick="clearResume()"
+                >
+                    Clear
+                </button>
+
+            </div>
+
+
+            <!-- PREVIEW -->
+
+            <div class="card preview-card">
+
+                <h2>Resume Preview</h2>
+
+                <div
+                    class="resume"
+                    id="resumePreview"
+                >
+
+                    <div class="empty">
+
+                        <h2>Your Resume Preview</h2>
+
+                        <p>
+                            Fill in your details and click
+                            <strong>Generate Resume</strong>.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   GENERATE RESUME
+===================================================== */
+
+function generateResume() {
+
+    const name =
+        document.getElementById("name").value.trim();
+
+    const email =
+        document.getElementById("email").value.trim();
+
+    const phone =
+        document.getElementById("phone").value.trim();
+
+    const objective =
+        document.getElementById("objective").value.trim();
+
+    const education =
+        document.getElementById("education").value.trim();
+
+    const skills =
+        document.getElementById("skills").value.trim();
+
+    const projects =
+        document.getElementById("projects").value.trim();
+
+    const experience =
+        document.getElementById("experience").value.trim();
+
+    const certifications =
+        document.getElementById("certifications").value.trim();
+
+
+    if (!name) {
+
+        alert("Please enter your name.");
+
+        return;
+    }
+
+
+    /* CREATE SKILLS */
+
+    let skillHTML = "";
+
+    if (skills) {
+
+        const skillArray =
+            skills.split(",");
+
+        skillArray.forEach(skill => {
+
+            if (skill.trim()) {
+
+                skillHTML += `
+                    <span class="skill">
+                        ${escapeHTML(skill.trim())}
+                    </span>
+                `;
+
+            }
+
+        });
+
+    }
+
+
+    /* CREATE RESUME */
+
+    const resume = `
+
+        <div class="resume-header">
+
+            <h1>
+                ${escapeHTML(name)}
+            </h1>
+
+            <p>
+                ${escapeHTML(email || "Email not provided")}
+            </p>
+
+            <p>
+                ${escapeHTML(phone || "Phone not provided")}
+            </p>
+
+        </div>
+
+
+        ${
+            objective
+            ? `
+            <div class="resume-section">
+
+                <h3>Career Objective</h3>
+
+                <p>
+                    ${escapeHTML(objective)}
+                </p>
+
+            </div>
+            `
+            : ""
+        }
+
+
+        ${
+            education
+            ? `
+            <div class="resume-section">
+
+                <h3>Education</h3>
+
+                <p>
+                    ${escapeHTML(education)}
+                </p>
+
+            </div>
+            `
+            : ""
+        }
+
+
+        ${
+            skills
+            ? `
+            <div class="resume-section">
+
+                <h3>Technical Skills</h3>
+
+                <div class="skills">
+
+                    ${skillHTML}
+
+                </div>
+
+            </div>
+            `
+            : ""
+        }
+
+
+        ${
+            projects
+            ? `
+            <div class="resume-section">
+
+                <h3>Projects</h3>
+
+                <p>
+                    ${escapeHTML(projects)}
+                </p>
+
+            </div>
+            `
+            : ""
+        }
+
+
+        ${
+            experience
+            ? `
+            <div class="resume-section">
+
+                <h3>Experience / Internship</h3>
+
+                <p>
+                    ${escapeHTML(experience)}
+                </p>
+
+            </div>
+            `
+            : ""
+        }
+
+
+        ${
+            certifications
+            ? `
+            <div class="resume-section">
+
+                <h3>Certifications</h3>
+
+                <p>
+                    ${escapeHTML(certifications)}
+                </p>
+
+            </div>
+            `
+            : ""
+        }
+
+    `;
+
+
+    document.getElementById("resumePreview")
+        .innerHTML = resume;
+
+
+    /* SAVE DATA */
+
+    localStorage.setItem(
+        "careerVerseResume",
+        JSON.stringify({
+
+            name,
+            email,
+            phone,
+            objective,
+            education,
+            skills,
+            projects,
+            experience,
+            certifications
+
+        })
+    );
+
+}
+
+
+/* =====================================================
+   PRINT
+===================================================== */
+
+function printResume() {
+
+    const preview =
+        document.getElementById("resumePreview");
+
+    if (
+        !preview.innerText.trim() ||
+        preview.querySelector(".empty")
+    ) {
+
+        alert(
+            "Please generate your resume first."
+        );
+
+        return;
+    }
+
+    window.print();
+
+}
+
+
+/* =====================================================
+   CLEAR
+===================================================== */
+
+function clearResume() {
+
+    const confirmClear =
+        confirm(
+            "Are you sure you want to clear your resume?"
+        );
+
+    if (!confirmClear) {
+        return;
+    }
+
+
+    document.getElementById("name").value = "";
+
+    document.getElementById("email").value = "";
+
+    document.getElementById("phone").value = "";
+
+    document.getElementById("objective").value = "";
+
+    document.getElementById("education").value = "";
+
+    document.getElementById("skills").value = "";
+
+    document.getElementById("projects").value = "";
+
+    document.getElementById("experience").value = "";
+
+    document.getElementById("certifications").value = "";
+
+
+    localStorage.removeItem(
+        "careerVerseResume"
+    );
+
+
+    document.getElementById("resumePreview")
+        .innerHTML = `
+
+        <div class="empty">
+
+            <h2>Your Resume Preview</h2>
+
+            <p>
+                Fill in your details and click
+                <strong>Generate Resume</strong>.
+            </p>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   LOAD SAVED RESUME
+===================================================== */
+
+function loadResume() {
+
+    const saved =
+        localStorage.getItem(
+            "careerVerseResume"
+        );
+
+
+    if (!saved) {
+        return;
+    }
+
+
+    const data =
+        JSON.parse(saved);
+
+
+    document.getElementById("name").value =
+        data.name || "";
+
+    document.getElementById("email").value =
+        data.email || "";
+
+    document.getElementById("phone").value =
+        data.phone || "";
+
+    document.getElementById("objective").value =
+        data.objective || "";
+
+    document.getElementById("education").value =
+        data.education || "";
+
+    document.getElementById("skills").value =
+        data.skills || "";
+
+    document.getElementById("projects").value =
+        data.projects || "";
+
+    document.getElementById("experience").value =
+        data.experience || "";
+
+    document.getElementById("certifications").value =
+        data.certifications || "";
+
+
+    generateResume();
+
+}
+
+
+/* =====================================================
+   SECURITY / HTML ESCAPE
+===================================================== */
+
+function escapeHTML(text) {
+
+    return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+}
+
+
+/* =====================================================
+   START
+===================================================== */
+
+loadResume();
+
+</script>
+
+</body>
+</html>

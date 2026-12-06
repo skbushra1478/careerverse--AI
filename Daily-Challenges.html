@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Daily Challenges - CareerVerse AI</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f3ff;
+            color: #25234a;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 220px;
+            height: 100vh;
+            background: #151342;
+            color: white;
+            padding: 25px 15px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 35px;
+            padding-left: 10px;
+        }
+
+        .nav a {
+            display: block;
+            text-decoration: none;
+            color: #d7d5ee;
+            padding: 13px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: #673de6;
+            color: white;
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 220px;
+            min-height: 100vh;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            height: 70px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .search {
+            width: 300px;
+            padding: 11px 15px;
+            border: none;
+            background: #f2f1f8;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        .profile {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* CONTENT */
+
+        .content {
+            padding: 30px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            font-size: 28px;
+        }
+
+        .heading p {
+            color: #777;
+            margin-top: 7px;
+        }
+
+        /* STATS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .stat-icon {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card strong {
+            display: block;
+            font-size: 25px;
+            color: #673de6;
+        }
+
+        .stat-card span {
+            font-size: 11px;
+            color: #777;
+        }
+
+        /* CHALLENGE GRID */
+
+        .challenge-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .challenge-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+        }
+
+        .challenge-card.completed {
+            border-color: #673de6;
+            background: #fbfaff;
+        }
+
+        .challenge-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .challenge-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            background: #eee8ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .xp {
+            background: #fff4d8;
+            color: #9a6b00;
+            padding: 6px 10px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .challenge-card h2 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .challenge-card p {
+            font-size: 12px;
+            color: #777;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .difficulty {
+            display: inline-block;
+            font-size: 10px;
+            padding: 5px 9px;
+            border-radius: 12px;
+            background: #f1effa;
+            color: #673de6;
+            margin-bottom: 15px;
+        }
+
+        .complete-btn {
+            width: 100%;
+            padding: 11px;
+            border: none;
+            border-radius: 8px;
+            background: #673de6;
+            color: white;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .complete-btn:hover {
+            background: #512acb;
+        }
+
+        .complete-btn.completed-btn {
+            background: #159564;
+        }
+
+        /* BADGES */
+
+        .badges {
+            margin-top: 25px;
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .badges h2 {
+            font-size: 18px;
+            margin-bottom: 18px;
+        }
+
+        .badge-list {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            border: 1px solid #eee;
+            padding: 14px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 110px;
+        }
+
+        .badge-icon {
+            font-size: 28px;
+            margin-bottom: 7px;
+            filter: grayscale(1);
+            opacity: 0.4;
+        }
+
+        .badge.unlocked .badge-icon {
+            filter: grayscale(0);
+            opacity: 1;
+        }
+
+        .badge strong {
+            display: block;
+            font-size: 11px;
+        }
+
+        .badge span {
+            display: block;
+            font-size: 9px;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        /* RESET */
+
+        .reset-btn {
+            margin-top: 20px;
+            padding: 10px 18px;
+            border: none;
+            background: #eeeafa;
+            color: #673de6;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .reset-btn:hover {
+            background: #e2ddf8;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+
+            .challenge-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .sidebar {
+                width: 65px;
+            }
+
+            .logo {
+                font-size: 0;
+            }
+
+            .nav a {
+                font-size: 0;
+                text-align: center;
+            }
+
+            .main {
+                margin-left: 65px;
+            }
+
+            .search {
+                width: 180px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        🎓 CareerVerse AI
+    </div>
+
+
+    <div class="nav">
+
+        <a href="index.html">
+            🏠 Dashboard
+        </a>
+
+        <a href="internships.html">
+            💼 My Internships
+        </a>
+
+        <a href="skill-gap.html">
+            📊 Skill Gap Analyzer
+        </a>
+
+        <a href="career-coach.html">
+            🤖 AI Career Coach
+        </a>
+
+        <a href="career-roadmap.html">
+            🗺️ Career Roadmap
+        </a>
+
+        <a href="interview-prep.html">
+            🎤 Interview Prep
+        </a>
+
+        <a href="daily-challenges.html" class="active">
+            🏆 Daily Challenges
+        </a>
+
+        <a href="#">
+            📄 Resume Hub
+        </a>
+
+        <a href="#">
+            🏢 Company Hub
+        </a>
+
+        <a href="#">
+            📅 Calendar
+        </a>
+
+        <a href="#">
+            📈 Analytics
+        </a>
+
+        <a href="#">
+            👤 Profile
+        </a>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <input
+            type="text"
+            class="search"
+            placeholder="Search CareerVerse..."
+        >
+
+        <div class="profile">
+            👤 Bushra
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= CONTENT ================= -->
+
+    <div class="content">
+
+
+        <div class="heading">
+
+            <h1>
+                Daily Challenges 🏆
+            </h1>
+
+            <p>
+                Complete small challenges every day and build your career skills.
+            </p>
+
+        </div>
+
+
+
+        <!-- ================= STATS ================= -->
+
+        <div class="stats">
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    ⭐
+                </div>
+
+                <strong id="xpCount">
+                    0
+                </strong>
+
+                <span>
+                    Total XP
+                </span>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🔥
+                </div>
+
+                <strong id="streakCount">
+                    0
+                </strong>
+
+                <span>
+                    Day Streak
+                </span>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    ✅
+                </div>
+
+                <strong id="completedCount">
+                    0
+                </strong>
+
+                <span>
+                    Challenges Completed
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- ================= CHALLENGES ================= -->
+
+        <div class="challenge-grid">
+
+
+            <!-- CHALLENGE 1 -->
+
+            <div
+                class="challenge-card"
+                id="challenge1"
+            >
+
+                <div class="challenge-top">
+
+                    <div class="challenge-icon">
+                        💻
+                    </div>
+
+                    <div class="xp">
+                        +50 XP
+                    </div>
+
+                </div>
+
+
+                <span class="difficulty">
+                    Easy
+                </span>
+
+
+                <h2>
+                    Coding Practice
+                </h2>
+
+
+                <p>
+                    Solve one programming problem today.
+                    Focus on understanding the logic rather than memorizing the solution.
+                </p>
+
+
+                <button
+                    class="complete-btn"
+                    onclick="completeChallenge(1, 50)"
+                    id="button1"
+                >
+                    Complete Challenge
+                </button>
+
+            </div>
+
+
+
+            <!-- CHALLENGE 2 -->
+
+            <div
+                class="challenge-card"
+                id="challenge2"
+            >
+
+                <div class="challenge-top">
+
+                    <div class="challenge-icon">
+                        📚
+                    </div>
+
+                    <div class="xp">
+                        +40 XP
+                    </div>
+
+                </div>
+
+
+                <span class="difficulty">
+                    Easy
+                </span>
+
+
+                <h2>
+                    Learn a New Skill
+                </h2>
+
+
+                <p>
+                    Spend at least some focused time learning a useful technical concept.
+                    Write down three things you learned.
+                </p>
+
+
+                <button
+                    class="complete-btn"
+                    onclick="completeChallenge(2, 40)"
+                    id="button2"
+                >
+                    Complete Challenge
+                </button>
+
+            </div>
+
+
+
+            <!-- CHALLENGE 3 -->
+
+            <div
+                class="challenge-card"
+                id="challenge3"
+            >
+
+                <div class="challenge-top">
+
+                    <div class="challenge-icon">
+                        📄
+                    </div>
+
+                    <div class="xp">
+                        +30 XP
+                    </div>
+
+                </div>
+
+
+                <span class="difficulty">
+                    Easy
+                </span>
+
+
+                <h2>
+                    Resume Improvement
+                </h2>
+
+
+                <p>
+                    Improve one section of your resume.
+                    Add a project, achievement, skill, or clearer description.
+                </p>
+
+
+                <button
+                    class="complete-btn"
+                    onclick="completeChallenge(3, 30)"
+                    id="button3"
+                >
+                    Complete Challenge
+                </button>
+
+            </div>
+
+
+
+            <!-- CHALLENGE 4 -->
+
+            <div
+                class="challenge-card"
+                id="challenge4"
+            >
+
+                <div class="challenge-top">
+
+                    <div class="challenge-icon">
+                        🎤
+                    </div>
+
+                    <div class="xp">
+                        +50 XP
+                    </div>
+
+                </div>
+
+
+                <span class="difficulty">
+                    Medium
+                </span>
+
+
+                <h2>
+                    Interview Practice
+                </h2>
+
+
+                <p>
+                    Practice answering one technical or HR interview question
+                    clearly and confidently.
+                </p>
+
+
+                <button
+                    class="complete-btn"
+                    onclick="completeChallenge(4, 50)"
+                    id="button4"
+                >
+                    Complete Challenge
+                </button>
+
+            </div>
+
+
+
+            <!-- CHALLENGE 5 -->
+
+            <div
+                class="challenge-card"
+                id="challenge5"
+            >
+
+                <div class="challenge-top">
+
+                    <div class="challenge-icon">
+                        🐙
+                    </div>
+
+                    <div class="xp">
+                        +40 XP
+                    </div>
+
+                </div>
+
+
+                <span class="difficulty">
+                    Easy
+                </span>
+
+
+                <h2>
+                    GitHub Activity
+                </h2>
+
+
+                <p>
+                    Improve your GitHub profile by pushing a useful update,
+                    organizing a repository, or improving project documentation.
+                </p>
+
+
+                <button
+                    class="complete-btn"
+                    onclick="completeChallenge(5, 40)"
+                    id="button5"
+                >
+                    Complete Challenge
+                </button>
+
+            </div>
+
+
+
+            <!-- CHALLENGE 6 -->
+
+            <div
+                class="challenge-card"
+                id="challenge6"
+            >
+
+                <div class="challenge-top">
+
+                    <div class="challenge-icon">
+                        🔎
+                    </div>
+
+                    <div class="xp">
+                        +60 XP
+                    </div>
+
+                </div>
+
+
+                <span class="difficulty">
+                    Medium
+                </span>
+
+
+                <h2>
+                    Find an Opportunity
+                </h2>
+
+
+                <p>
+                    Find one relevant internship, project, competition,
+                    or learning opportunity and save it for later.
+                </p>
+
+
+                <button
+                    class="complete-btn"
+                    onclick="completeChallenge(6, 60)"
+                    id="button6"
+                >
+                    Complete Challenge
+                </button>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- ================= BADGES ================= -->
+
+        <div class="badges">
+
+            <h2>
+                🎖️ Your Badges
+            </h2>
+
+
+            <div class="badge-list">
+
+
+                <div
+                    class="badge"
+                    id="badge1"
+                >
+
+                    <div class="badge-icon">
+                        🌱
+                    </div>
+
+                    <strong>
+                        First Step
+                    </strong>
+
+                    <span>
+                        Complete 1 challenge
+                    </span>
+
+                </div>
+
+
+
+                <div
+                    class="badge"
+                    id="badge2"
+                >
+
+                    <div class="badge-icon">
+                        🔥
+                    </div>
+
+                    <strong>
+                        Getting Started
+                    </strong>
+
+                    <span>
+                        Complete 3 challenges
+                    </span>
+
+                </div>
+
+
+
+                <div
+                    class="badge"
+                    id="badge3"
+                >
+
+                    <div class="badge-icon">
+                        🚀
+                    </div>
+
+                    <strong>
+                        Career Builder
+                    </strong>
+
+                    <span>
+                        Complete 5 challenges
+                    </span>
+
+                </div>
+
+
+
+                <div
+                    class="badge"
+                    id="badge4"
+                >
+
+                    <div class="badge-icon">
+                        🏆
+                    </div>
+
+                    <strong>
+                        Challenge Master
+                    </strong>
+
+                    <span>
+                        Complete all challenges
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <button
+                class="reset-btn"
+                onclick="resetChallenges()"
+            >
+                Reset Progress
+            </button>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+
+/* =====================================================
+   CAREERVERSE AI
+   DAILY CHALLENGES
+   ===================================================== */
+
+
+/* DEFAULT DATA */
+
+let challengeData =
+    JSON.parse(
+        localStorage.getItem(
+            "careerVerseChallenges"
+        )
+    ) || {
+
+        xp: 0,
+
+        completed: [],
+
+        streak: 0
+
+    };
+
+
+
+/* UPDATE PAGE */
+
+function updatePage() {
+
+
+    const completed =
+        challengeData.completed.length;
+
+
+    /* XP */
+
+    document
+        .getElementById("xpCount")
+        .textContent =
+            challengeData.xp;
+
+
+    /* STREAK */
+
+    document
+        .getElementById("streakCount")
+        .textContent =
+            challengeData.streak;
+
+
+    /* COMPLETED */
+
+    document
+        .getElementById("completedCount")
+        .textContent =
+            completed;
+
+
+
+    /* UPDATE CHALLENGE BUTTONS */
+
+    for (
+        let i = 1;
+        i <= 6;
+        i++
+    ) {
+
+
+        const card =
+            document.getElementById(
+                "challenge" + i
+            );
+
+
+        const button =
+            document.getElementById(
+                "button" + i
+            );
+
+
+        if (
+            challengeData.completed.includes(i)
+        ) {
+
+            card.classList.add(
+                "completed"
+            );
+
+            button.classList.add(
+                "completed-btn"
+            );
+
+            button.textContent =
+                "✓ Completed";
+
+            button.disabled = true;
+
+        }
+
+    }
+
+
+
+    /* BADGES */
+
+    updateBadges();
+
+}
+
+
+
+/* COMPLETE CHALLENGE */
+
+function completeChallenge(
+    id,
+    xp
+) {
+
+
+    /* PREVENT DUPLICATES */
+
+    if (
+        challengeData.completed.includes(id)
+    ) {
+
+        return;
+
+    }
+
+
+    challengeData.completed.push(id);
+
+
+    challengeData.xp += xp;
+
+
+    challengeData.streak =
+        challengeData.streak + 1;
+
+
+    saveData();
+
+
+    updatePage();
+
+
+}
+
+
+
+/* BADGES */
+
+function updateBadges() {
+
+
+    const count =
+        challengeData.completed.length;
+
+
+    if (count >= 1) {
+
+        document
+            .getElementById("badge1")
+            .classList.add(
+                "unlocked"
+            );
+
+    }
+
+
+    if (count >= 3) {
+
+        document
+            .getElementById("badge2")
+            .classList.add(
+                "unlocked"
+            );
+
+    }
+
+
+    if (count >= 5) {
+
+        document
+            .getElementById("badge3")
+            .classList.add(
+                "unlocked"
+            );
+
+    }
+
+
+    if (count >= 6) {
+
+        document
+            .getElementById("badge4")
+            .classList.add(
+                "unlocked"
+            );
+
+    }
+
+}
+
+
+
+/* SAVE */
+
+function saveData() {
+
+
+    localStorage.setItem(
+        "careerVerseChallenges",
+        JSON.stringify(
+            challengeData
+        )
+    );
+
+}
+
+
+
+/* RESET */
+
+function resetChallenges() {
+
+
+    const confirmReset =
+        confirm(
+            "Are you sure you want to reset your challenge progress?"
+        );
+
+
+    if (!confirmReset) {
+
+        return;
+
+    }
+
+
+    challengeData = {
+
+        xp: 0,
+
+        completed: [],
+
+        streak: 0
+
+    };
+
+
+    localStorage.removeItem(
+        "careerVerseChallenges"
+    );
+
+
+    location.reload();
+
+}
+
+
+
+/* LOAD */
+
+updatePage();
+
+
+</script>
+
+
+</body>
+
+</html>
